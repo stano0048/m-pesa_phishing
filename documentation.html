@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Builder and Documentation - M-Pesa SMS Fraud Detector</title>
+<meta name="description" content="Generate the technical report, README, manuals, diagrams, test plan, rule documentation and a ZIP of the whole project from the real code and test results.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>(function(){try{var t=localStorage.getItem('smsfd.theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><div class="container"><p class="alert alert-danger">This application needs JavaScript.</p></div></noscript>
+<main id="main">
+  <div class="container">
+    <div class="page-head"><h1>Project Builder and Documentation Generator</h1><p>Generates every project document from the real source files, knowledge base, data sets and a fresh run of the automated tests. Figures and rule tables are computed, not typed in.</p></div>
+    <div class="alert alert-info" role="note"><strong>Before you submit:</strong> fill in your name and registration number in README.md and the report title block, and read the limitations section. The generated text describes what the code does; it is your responsibility to understand and be able to explain it in the viva.</div>
+    <div class="card">
+      <div class="btn-row"><button type="button" class="btn btn-primary" id="gen">Generate complete project</button><button type="button" class="btn btn-secondary" id="zip" disabled>Download project ZIP</button><button type="button" class="btn btn-secondary" id="pdf" disabled>Print report / save as PDF</button></div>
+      <p class="hint" id="status" aria-live="polite">Nothing generated yet.</p>
+    </div>
+    <div class="split" style="margin-top:16px">
+      <section class="card" aria-labelledby="docs-h"><h2 id="docs-h" style="font-size:1.1rem">Generated documents</h2><div id="docs"><p class="muted">Press "Generate complete project".</p></div>
+        <h2 style="font-size:1.1rem;margin-top:20px">Individual source files</h2>
+        <div class="field"><label for="src">Source file</label><select id="src"></select></div>
+        <div class="btn-row"><button type="button" class="btn btn-secondary btn-sm" id="src-view">Preview</button><button type="button" class="btn btn-secondary btn-sm" id="src-dl">Download</button></div>
+      </section>
+      <section class="card" aria-labelledby="prev-h"><div class="card-title"><h2 id="prev-h" style="font-size:1.1rem">Preview</h2><span class="small muted" id="prev-name"></span></div><div id="preview" style="max-height:70vh;overflow:auto"><p class="muted">Choose a document to preview it here.</p></div></section>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/bundle.js"></script>
+<script src="core/EntityExtractor.js"></script><script src="core/Stemmer.js"></script><script src="core/NgramAnalyzer.js"></script><script src="core/FraudScorer.js"></script>
+<script src="core/NLPEngine.js"></script><script src="core/InferenceEngine.js"></script><script src="core/XAIEngine.js"></script>
+<script src="modules/AnalysisManager.js"></script><script src="modules/HistoryManager.js"></script><script src="modules/KnowledgeBaseStore.js"></script><script src="modules/ReportGenerator.js"></script><script src="modules/SourceCodeExporter.js"></script>
+<script src="modules/DocDiagrams.js"></script><script src="modules/DocContent.js"></script><script src="modules/DocumentationGenerator.js"></script>
+<script src="aframe/components/scene-state.js"></script><script src="tests/TestSuite.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/documentation.js"></script>
+</body>
+</html>

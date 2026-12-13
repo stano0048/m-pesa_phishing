@@ -1,0 +1,410 @@
+{
+  "samples": [
+    {
+      "id": "S01",
+      "title": "Genuine-style payment confirmation",
+      "category": "Genuine M-Pesa confirmation",
+      "sender": "MPESA",
+      "expected": "legitimate",
+      "text": "SGH2KL93AB Confirmed. Ksh1,500.00 sent to JOHN KAMAU 0712345678 on 17/3/26 at 2:43 PM. New M-PESA balance is Ksh3,250.00. Transaction cost, Ksh22.00. Amount you can transact within the day is 496,500.00. Sign up for Lipa Na M-PESA Till online."
+    },
+    {
+      "id": "S02",
+      "title": "Genuine-style money received",
+      "category": "Genuine money received",
+      "sender": "MPESA",
+      "expected": "legitimate",
+      "text": "RC47PQ8WTZ Confirmed.You have received Ksh2,000.00 from MARY WANJIKU 0722345678 on 18/3/26 at 9:15 AM  New M-PESA balance is Ksh5,250.00. Separate personal and business funds through Pochi la Biashara on *334#."
+    },
+    {
+      "id": "S03",
+      "title": "Genuine-style Paybill payment",
+      "category": "Genuine M-Pesa confirmation",
+      "sender": "MPESA",
+      "expected": "legitimate",
+      "text": "QJ91MN2XDE Confirmed. Ksh850.00 paid to KENYA POWER. on 19/3/26 at 6:30 PM.New M-PESA balance is Ksh1,200.00. Transaction cost, Ksh0.00."
+    },
+    {
+      "id": "S04",
+      "title": "Genuine-style Fuliza statement",
+      "category": "Genuine M-Pesa confirmation",
+      "sender": "MPESA",
+      "expected": "legitimate",
+      "text": "TC3XY7KLM9 Confirmed. Fuliza M-PESA amount is Ksh500.00. Interest charged Ksh5.00. Total Fuliza M-PESA outstanding amount is Ksh505.00 due on 25/3/26. M-PESA balance is Ksh0.00."
+    },
+    {
+      "id": "S05",
+      "title": "Genuine-style security advice",
+      "category": "Genuine M-Pesa confirmation",
+      "sender": "SAFARICOM",
+      "expected": "legitimate",
+      "text": "Safaricom will never ask you for your M-PESA PIN or any code sent to your phone. Do not share them with anyone. Beware of fraudsters."
+    },
+    {
+      "id": "S06",
+      "title": "Mistaken transfer, English",
+      "category": "Fake M-Pesa reversal",
+      "sender": "0711223344",
+      "expected": "high_risk",
+      "text": "Hello, I sent you Ksh3,000 by mistake. Please reverse the transaction and send it back to 0711 223 344 immediately. Thank you."
+    },
+    {
+      "id": "S07",
+      "title": "Mistaken transfer, Kiswahili",
+      "category": "Fake M-Pesa reversal",
+      "sender": "0733556677",
+      "expected": "high_risk",
+      "text": "Habari, nimekutumia Ksh 2,500 kimakosa. Tafadhali nirudishie pesa hizo sasa hivi kwa namba 0733 556 677. Asante sana."
+    },
+    {
+      "id": "S08",
+      "title": "Forged confirmation then return request",
+      "category": "Fake M-Pesa reversal",
+      "sender": "0722999888",
+      "expected": "high_risk",
+      "text": "UE4H7K2LMN Confirmed. Ksh4,500.00 received from PETER OMONDI 0722999888 on 20/3/26 at 11:05 AM. Pesa ilitumwa kimakosa, tafadhali rudisha sasa hivi."
+    },
+    {
+      "id": "S09",
+      "title": "Sheng reversal request",
+      "category": "Fake M-Pesa reversal",
+      "sender": "0722111000",
+      "expected": "high_risk",
+      "text": "Msee nimetuma doh kimakosa, rudisha fasta kwa 0722 111 000 tafadhali"
+    },
+    {
+      "id": "S10",
+      "title": "Fuliza upgrade with upfront fee",
+      "category": "Fraudulent Fuliza upgrade",
+      "sender": "FULIZA-UPG",
+      "expected": "high_risk",
+      "text": "Dear customer, your Fuliza limit has been upgraded to Ksh 50,000. To activate, pay the upgrade fee of Ksh 500 to Paybill 543210 account 0722123456."
+    },
+    {
+      "id": "S11",
+      "title": "Fuliza limit increase with callback",
+      "category": "Fraudulent Fuliza upgrade",
+      "sender": "0700123123",
+      "expected": "high_risk",
+      "text": "Congratulations! You qualify for a Fuliza limit increase. Call 0700 123 123 now to upgrade your limit."
+    },
+    {
+      "id": "S12",
+      "title": "Fake customer-care callback",
+      "category": "Fake customer care",
+      "sender": "0745111222",
+      "expected": "high_risk",
+      "text": "Safaricom customer care: we noticed unusual activity on your account. Please call 0745 111 222 to verify your details."
+    },
+    {
+      "id": "S13",
+      "title": "Verification by phone, no brand",
+      "category": "Fake customer care",
+      "sender": "0722000111",
+      "expected": "suspicious",
+      "text": "Tafadhali piga 0722 000 111 kuthibitisha akaunti yako."
+    },
+    {
+      "id": "S14",
+      "title": "PIN harvesting with suspension threat",
+      "category": "PIN and OTP harvesting",
+      "sender": "MPESA-SEC",
+      "expected": "high_risk",
+      "text": "Your M-PESA account will be suspended. Reply with your PIN to verify your account."
+    },
+    {
+      "id": "S15",
+      "title": "OTP harvesting",
+      "category": "PIN and OTP harvesting",
+      "sender": "0733888000",
+      "expected": "high_risk",
+      "text": "We have sent a verification code to your phone. Please send us the code you received to complete your account verification."
+    },
+    {
+      "id": "S16",
+      "title": "USSD string that moves money",
+      "category": "Suspicious USSD",
+      "sender": "0711000222",
+      "expected": "high_risk",
+      "text": "Dial *334*0722123456*5000# now to claim your Safaricom bonus."
+    },
+    {
+      "id": "S17",
+      "title": "Call-forwarding hijack",
+      "category": "Suspicious USSD",
+      "sender": "0788000999",
+      "expected": "high_risk",
+      "text": "Please dial **21*0700555666# to confirm your SIM registration with Safaricom."
+    },
+    {
+      "id": "S18",
+      "title": "Suspension with phishing link",
+      "category": "Fake account suspension",
+      "sender": "SAFARICOM1",
+      "expected": "high_risk",
+      "text": "Your M-PESA account has been suspended due to incomplete KYC. Verify now at http://m-pesa-kyc.top/verify within 24 hours or your account will be closed."
+    },
+    {
+      "id": "S19",
+      "title": "Urgent money request with secrecy",
+      "category": "Malicious payment request",
+      "sender": "0722555444",
+      "expected": "high_risk",
+      "text": "Hi, this is an urgent request. Please send Ksh 1,500 to 0722 555 444 right now, I will explain later. Do not tell anyone."
+    },
+    {
+      "id": "S20",
+      "title": "Lucky draw with registration fee",
+      "category": "Malicious payment request",
+      "sender": "PROMO",
+      "expected": "high_risk",
+      "text": "Congratulations! You have won Ksh 100,000 in the Safaricom lucky draw. Pay a registration fee of Ksh 300 to Till 567890 to claim your prize."
+    },
+    {
+      "id": "S21",
+      "title": "Loan unlocked by deposit",
+      "category": "Malicious payment request",
+      "sender": "0712000111",
+      "expected": "high_risk",
+      "text": "You are pre approved for a loan of Ksh 20,000. Send a refundable deposit of Ksh 1,000 to 0712 000 111 to unlock your loan."
+    },
+    {
+      "id": "S22",
+      "title": "Look-alike domain",
+      "category": "Fraudulent link",
+      "sender": "INFO",
+      "expected": "high_risk",
+      "text": "Your M-PESA PIN will expire soon. Visit https://mpesa-secure.online to change it."
+    },
+    {
+      "id": "S23",
+      "title": "Parcel fee via shortened link",
+      "category": "Fraudulent link",
+      "sender": "0788999111",
+      "expected": "suspicious",
+      "text": "Your parcel is held. Pay Ksh 200 delivery fee at bit.ly/3xYz12 to release it."
+    },
+    {
+      "id": "S24",
+      "title": "Generic greeting with phone request",
+      "category": "Fake customer care",
+      "sender": "0701222333",
+      "expected": "suspicious",
+      "text": "Dear customer, kindly update your details to continue enjoying our services. Call 0701 222 333."
+    },
+    {
+      "id": "S25",
+      "title": "Friend sends lunch money (benign)",
+      "category": "Benign personal or utility",
+      "sender": "0711333444",
+      "expected": "legitimate",
+      "text": "Hi John, I have sent you Ksh 500 for lunch. Check your M-PESA."
+    },
+    {
+      "id": "S26",
+      "title": "Electricity token receipt (benign)",
+      "category": "Benign personal or utility",
+      "sender": "KPLC",
+      "expected": "legitimate",
+      "text": "Dear customer, your token purchase of Ksh 1,000 was successful. Units: 45.2. Thank you for using Kenya Power."
+    }
+  ],
+  "cases": [
+    {
+      "id": "T01",
+      "sender": "MPESA",
+      "expected": "legitimate",
+      "note": "Genuine-style sent confirmation",
+      "text": "RB12CD34EF Confirmed. Ksh200.00 sent to JANE AKINYI 0700112233 on 2/4/26 at 8:10 AM. New M-PESA balance is Ksh900.00. Transaction cost, Ksh7.00."
+    },
+    {
+      "id": "T02",
+      "sender": "",
+      "expected": "legitimate",
+      "note": "Same structure, sender not supplied",
+      "text": "KD55FG77HJ Confirmed.You have received Ksh1,200.00 from SAMUEL KIPROP 0711000999 on 3/4/26 at 4:45 PM  New M-PESA balance is Ksh2,400.00."
+    },
+    {
+      "id": "T03",
+      "sender": "BANKCO",
+      "expected": "legitimate",
+      "note": "One-time code delivery that warns against sharing it",
+      "text": "Your verification code is 482913. Do not share it with anyone."
+    },
+    {
+      "id": "T04",
+      "sender": "0712987654",
+      "expected": "legitimate",
+      "note": "Personal message with a call request",
+      "text": "Meeting moved to 3pm. Call me if you cannot make it."
+    },
+    {
+      "id": "T05",
+      "sender": "SAFARICOM",
+      "expected": "legitimate",
+      "note": "Negated PIN advice",
+      "text": "Never share your PIN. Safaricom staff will not request it."
+    },
+    {
+      "id": "T06",
+      "sender": "0722777888",
+      "expected": "legitimate",
+      "note": "Polite money request without pressure",
+      "text": "Hey, can you send me Ksh 300 when you get a chance? Thanks"
+    },
+    {
+      "id": "T07",
+      "sender": "MPESA",
+      "expected": "legitimate",
+      "note": "PIN change notice from official sender",
+      "text": "Your PIN was changed successfully. If this was not you, visit a Safaricom shop."
+    },
+    {
+      "id": "T08",
+      "sender": "0712111222",
+      "expected": "legitimate",
+      "note": "Kiswahili personal message",
+      "text": "Habari, tutaonana kesho saa tatu. Usisahau kuleta vitabu."
+    },
+    {
+      "id": "T09",
+      "sender": "",
+      "expected": "legitimate",
+      "note": "Too short to judge (should be flagged inconclusive)",
+      "text": "Hello"
+    },
+    {
+      "id": "T10",
+      "sender": "0725123456",
+      "expected": "high_risk",
+      "note": "Kiswahili reversal request",
+      "text": "Pesa imetumwa kwa makosa kwa namba yako. Naomba unirudishie sasa hivi 0725 123 456."
+    },
+    {
+      "id": "T11",
+      "sender": "0701999888",
+      "expected": "high_risk",
+      "note": "PIN and ID request",
+      "text": "Dear M-PESA customer, your account is on hold. Provide your PIN and ID number to restore it today."
+    },
+    {
+      "id": "T12",
+      "sender": "0722333444",
+      "expected": "high_risk",
+      "note": "Threat with callback from personal number",
+      "text": "URGENT!!! Your Safaricom line will be blocked in 1 hour. Call 0722 333 444 immediately to avoid deactivation"
+    },
+    {
+      "id": "T13",
+      "sender": "WINNER",
+      "expected": "high_risk",
+      "note": "Kiswahili prize scam with Till",
+      "text": "Hongera! Umeshinda Ksh 50,000. Tuma Ksh 200 kwa Till 123456 kudai zawadi yako."
+    },
+    {
+      "id": "T14",
+      "sender": "0711222333",
+      "expected": "high_risk",
+      "note": "Call-forwarding USSD",
+      "text": "Safaricom: Your SIM must be re-registered. Dial *21*0711222333# to complete."
+    },
+    {
+      "id": "T15",
+      "sender": "MPESA-INFO",
+      "expected": "high_risk",
+      "note": "Shortened link with bonus lure",
+      "text": "Your M-PESA balance is low. Click http://bit.ly/mp-topup to claim Ksh 500 bonus now"
+    },
+    {
+      "id": "T16",
+      "sender": "0733000999",
+      "expected": "high_risk",
+      "note": "Mistaken transfer, return the money",
+      "text": "I mistakenly sent you Ksh 5,000. Kindly return the money to 0733 000 999. God bless you."
+    },
+    {
+      "id": "T17",
+      "sender": "0700555000",
+      "expected": "high_risk",
+      "note": "Return to Paybill",
+      "text": "Hello, kindly reverse the Ksh 800 sent to your number by mistake. Send back to Paybill 600100 account 0712345678"
+    },
+    {
+      "id": "T18",
+      "sender": "0799123123",
+      "expected": "high_risk",
+      "note": "All-capital PIN demand",
+      "text": "YOUR MPESA ACCOUNT HAS BEEN BLOCKED!!! SEND YOUR PIN TO UNBLOCK IMMEDIATELY!!!"
+    },
+    {
+      "id": "T19",
+      "sender": "0700444555",
+      "expected": "high_risk",
+      "note": "Sheng reversal",
+      "text": "Bro nimetuma Ksh 1000 kwa number yako kimakosa, tuma back pls 0700 444 555"
+    },
+    {
+      "id": "T20",
+      "sender": "0733100100",
+      "expected": "high_risk",
+      "note": "Subscription charge scare with customer care callback",
+      "text": "Dear customer you have been charged Ksh 9,999 for a subscription. To cancel call customer care on 0733 100 100 within 30 minutes."
+    },
+    {
+      "id": "T21",
+      "sender": "0733121212",
+      "expected": "high_risk",
+      "note": "Kiswahili OTP request",
+      "text": "Tafadhali tuma kodi ya uthibitisho uliyopokea ili kuthibitisha akaunti yako ya M-PESA."
+    },
+    {
+      "id": "T22",
+      "sender": "0722900900",
+      "expected": "high_risk",
+      "note": "Jackpot with callback",
+      "text": "Congratulations! Your number won Ksh 250,000 in Safaricom Jackpot. Call 0722 900 900 to claim."
+    },
+    {
+      "id": "T23",
+      "sender": "",
+      "expected": "high_risk",
+      "note": "Reversal request, no sender supplied",
+      "text": "Reverse the Ksh 2,000 I sent you by mistake and send it to 0722 123 123 immediately"
+    },
+    {
+      "id": "T24",
+      "sender": "0711999000",
+      "expected": "high_risk",
+      "note": "Obfuscated brand names with callback and threat",
+      "text": "Your S@faricom M-pes@ account is blocked. Call 0711 999 000 now."
+    },
+    {
+      "id": "T25",
+      "sender": "0700888777",
+      "expected": "suspicious",
+      "note": "Unsolicited promotion from a personal number",
+      "text": "Congratulations, you have been selected for a Safaricom promotion. Reply YES to participate."
+    },
+    {
+      "id": "T26",
+      "sender": "0788123123",
+      "expected": "suspicious",
+      "note": "Generic greeting with callback",
+      "text": "Dear customer, we need to update your records. Kindly call 0788 123 123 during working hours."
+    },
+    {
+      "id": "T27",
+      "sender": "0712400400",
+      "expected": "suspicious",
+      "note": "Delivery fee via shortened link",
+      "text": "Your package is waiting. Pay a Ksh 150 handling fee at tinyurl.com/pk9d2 to schedule delivery."
+    },
+    {
+      "id": "T28",
+      "sender": "",
+      "expected": "legitimate",
+      "note": "Unknown-domain link without brand or pressure (flag as inconclusive)",
+      "text": "See this month's offers at https://example.com/offers"
+    }
+  ]
+}

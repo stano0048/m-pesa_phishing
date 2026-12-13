@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M-Pesa SMS Fraud Detector</title>
+<meta name="description" content="Browser-based NLP and expert-system platform that analyses and explains suspicious M-Pesa and mobile-money SMS messages for Kenyan users.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>(function(){try{var t=localStorage.getItem('smsfd.theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><div class="container"><p class="alert alert-danger">This application needs JavaScript. All analysis runs locally in your browser.</p></div></noscript>
+<main id="main">
+  <div class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="muted small" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">COM 316 Group B - NLP and Expert Systems</p>
+      <h1 id="hero-title">Detect and explain M-Pesa SMS fraud, entirely in your browser</h1>
+      <p class="lead">Paste a suspicious message and get a classification, a Fraud Certainty Score, the exact words and rules behind the decision, and a 3D Security Operations Centre that reacts to the result. No cloud NLP service is used and no message leaves your device.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="analysis.html">Open analysis workspace</a>
+        <a class="btn btn-secondary" href="soc.html">Enter the 3D Operations Centre</a>
+        <a class="btn btn-ghost" href="dashboard.html">View dashboard</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="cap-title" style="margin-top:32px">
+      <h2 id="cap-title">Key capabilities</h2>
+      <div class="grid g3">
+        <article class="card"><h3>Custom NLP pipeline</h3><p>Eight stages written in plain JavaScript: normalisation, tokenisation, stop-word filtering, stemming, entity recognition, n-grams, fuzzy urgency scoring and similarity. Supports English, Kiswahili and common Sheng. Lexicon: <strong data-fill="terms">...</strong> terms.</p></article>
+        <article class="card"><h3>Entity recognition</h3><p>Regular-expression and context rules extract M-Pesa transaction codes (with format validation), telephone numbers, Paybill and Till numbers, USSD codes, amounts, links and the sender identity.</p></article>
+        <article class="card"><h3>Expert system</h3><p>A forward-chaining engine with explicit conflict resolution runs <strong data-fill="rules">...</strong> declarative IF-THEN rules from an editable JSON knowledge base, combined with Certainty Factors rather than simple addition.</p></article>
+        <article class="card"><h3>Explainable AI</h3><p>Every verdict lists the suspicious phrases, extracted entities, fired rules and score calculation, and answers 15 security questions only from evidence in the message.</p></article>
+        <article class="card"><h3>3D Operations Centre</h3><p>An A-Frame scene with an interactive phone, monitoring console, threat gauges, orbiting rule markers and an NLP pipeline view, all driven by the real analysis result.</p></article>
+        <article class="card"><h3>Project builder</h3><p>Generates the technical report, README, test plan, KB documentation, viva questions and a ZIP of the complete source, from the code and test results actually in this app.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title" style="margin-top:36px">
+      <h2 id="how-title">How the detection process works</h2>
+      <ol class="steps">
+        <li><strong>Normalise</strong><br><span class="muted small">Case, abbreviations, Kiswahili and Sheng spellings, disguised brand names.</span></li>
+        <li><strong>Tokenise</strong><br><span class="muted small">Words are split while numbers, codes and links are preserved.</span></li>
+        <li><strong>Filter and stem</strong><br><span class="muted small">Stop words are dropped, negations kept; English and Kiswahili roots found.</span></li>
+        <li><strong>Extract entities</strong><br><span class="muted small">Codes, phones, Paybill, Till, USSD, amounts, URLs, sender.</span></li>
+        <li><strong>Find n-grams</strong><br><span class="muted small">Phrases such as "verify your PIN" or "reverse immediately".</span></li>
+        <li><strong>Score pressure</strong><br><span class="muted small">Fuzzy urgency and coercion with negation handling.</span></li>
+        <li><strong>Reason with rules</strong><br><span class="muted small">Forward chaining, conflict resolution and Certainty Factors.</span></li>
+        <li><strong>Explain</strong><br><span class="muted small">Classification, evidence, confidence and what to do next.</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="cat-title" style="margin-top:36px">
+      <h2 id="cat-title">Supported fraud categories</h2>
+      <div class="grid g4">
+        <div class="card"><h4>M-Pesa impersonation</h4><p class="small muted">Official voice from personal numbers, look-alike sender IDs.</p></div>
+        <div class="card"><h4>Fake reversals</h4><p class="small muted">"Sent by mistake, please return" stories and forged confirmations.</p></div>
+        <div class="card"><h4>Fuliza upgrades</h4><p class="small muted">Limit increases that demand a fee or a callback.</p></div>
+        <div class="card"><h4>Fake customer care</h4><p class="small muted">Unofficial callback numbers presented as support.</p></div>
+        <div class="card"><h4>PIN and OTP harvesting</h4><p class="small muted">Requests to reply with or read out secret codes.</p></div>
+        <div class="card"><h4>Malicious USSD</h4><p class="small muted">Codes that embed a number or forward your calls.</p></div>
+        <div class="card"><h4>Payment requests</h4><p class="small muted">Advance fees, prize claims, urgent transfers.</p></div>
+        <div class="card"><h4>Fraudulent links</h4><p class="small muted">Shortened and look-alike domains.</p></div>
+        <div class="card"><h4>Urgency and coercion</h4><p class="small muted">Threats of suspension, deadlines, secrecy demands.</p></div>
+        <div class="card"><h4>Sender anomalies</h4><p class="small muted">International, personal or spoofed senders.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-title" style="margin-top:36px">
+      <h2 id="sec-title">Security and privacy</h2>
+      <div class="card">
+        <ul style="margin:0;padding-left:20px">
+          <li>All analysis runs locally. There is no server and no external NLP API.</li>
+          <li>The app never asks for your M-Pesa PIN or OTP, never contacts a number found in a message and never opens a link from a message.</li>
+          <li>Every message is treated as untrusted input and is escaped before it is displayed.</li>
+          <li>History and edited rules are stored in this browser only (localStorage). Clearing site data, using a private window or switching device removes them. There is no server-side storage or security.</li>
+          <li>A rule-based system works from the text you supply. Sender IDs can be spoofed and a "Legitimate" result means insufficient evidence of fraud, not proof of safety. Please do not paste real PINs or one-time codes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="demo-title" style="margin-top:36px">
+      <h2 id="demo-title">Try it now</h2>
+      <p class="muted">Demonstration messages are fictional and written for this project. They are not genuine communications from Safaricom.</p>
+      <div class="card">
+        <div class="grid g2">
+          <div>
+            <div class="field"><label for="demo-select">Choose a demonstration message</label><select id="demo-select"></select></div>
+            <div class="msgbox" id="demo-text" aria-live="polite"></div>
+            <div class="btn-row" style="margin-top:12px"><button type="button" class="btn btn-primary" id="demo-run">Analyse this message</button><a class="btn btn-secondary" id="demo-open" href="analysis.html">Open full report</a></div>
+          </div>
+          <div id="demo-result" aria-live="polite"><div class="empty"><p>Select a message and choose Analyse.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/bundle.js"></script>
+<script src="core/EntityExtractor.js"></script><script src="core/Stemmer.js"></script><script src="core/NgramAnalyzer.js"></script><script src="core/FraudScorer.js"></script>
+<script src="core/NLPEngine.js"></script><script src="core/InferenceEngine.js"></script><script src="core/XAIEngine.js"></script>
+<script src="modules/AnalysisManager.js"></script><script src="modules/HistoryManager.js"></script><script src="modules/KnowledgeBaseStore.js"></script><script src="modules/ReportGenerator.js"></script>
+<script src="assets/js/app.js"></script><script src="assets/js/charts.js"></script><script src="assets/js/report-view.js"></script>
+<script src="assets/js/pages/index.js"></script>
+</body>
+</html>

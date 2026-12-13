@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - M-Pesa SMS Fraud Detector</title>
+<meta name="description" content="Overview of analysed SMS messages: classification distribution, average fraud certainty, most frequent fraud patterns and recent activity.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>(function(){try{var t=localStorage.getItem('smsfd.theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><div class="container"><p class="alert alert-danger">This application needs JavaScript.</p></div></noscript>
+<main id="main">
+  <div class="container">
+    <div class="page-head"><h1>Dashboard</h1><p>Statistics are computed only from the analyses stored in this browser. Nothing here is simulated live data.</p></div>
+    <div id="source-note" class="alert alert-info" role="note"></div>
+    <div class="btn-row no-print" style="margin-bottom:16px">
+      <a class="btn btn-primary" href="analysis.html">Analyse a message</a>
+      <button type="button" class="btn btn-secondary" id="load-demo">Analyse the demonstration library</button>
+      <button type="button" class="btn btn-ghost" id="remove-demo">Remove demonstration records</button>
+    </div>
+    <div id="content"></div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/bundle.js"></script>
+<script src="core/EntityExtractor.js"></script><script src="core/Stemmer.js"></script><script src="core/NgramAnalyzer.js"></script><script src="core/FraudScorer.js"></script>
+<script src="core/NLPEngine.js"></script><script src="core/InferenceEngine.js"></script><script src="core/XAIEngine.js"></script>
+<script src="modules/AnalysisManager.js"></script><script src="modules/HistoryManager.js"></script><script src="modules/KnowledgeBaseStore.js"></script><script src="modules/ReportGenerator.js"></script>
+<script src="assets/js/app.js"></script><script src="assets/js/charts.js"></script><script src="assets/js/report-view.js"></script>
+<script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

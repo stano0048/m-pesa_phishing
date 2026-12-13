@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS Analysis Workspace - M-Pesa SMS Fraud Detector</title>
+<meta name="description" content="Paste an SMS and receive a fraud classification, certainty score, extracted entities, triggered rules and a full explanation.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>(function(){try{var t=localStorage.getItem('smsfd.theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><div class="container"><p class="alert alert-danger">This application needs JavaScript. All analysis runs locally in your browser.</p></div></noscript>
+<main id="main">
+  <div class="container">
+    <div class="page-head"><h1>SMS Analysis Workspace</h1><p>Paste a message to receive the classification, Fraud Certainty Score, entities, suspicious phrases, triggered rules and a step-by-step explanation.</p></div>
+    <div class="alert alert-info no-print" role="note"><strong>Privacy:</strong> analysis happens in this browser only. Please do not paste real M-Pesa PINs or one-time codes. Built-in samples are fictional demonstrations.</div>
+    <div class="split">
+      <section class="card no-print" aria-labelledby="form-title">
+        <div class="card-title"><h2 id="form-title">Submit an SMS</h2><span class="small muted" id="counter" aria-live="polite">0 characters</span></div>
+        <form id="form" novalidate>
+          <div class="field"><label for="msg">SMS message</label><textarea id="msg" name="msg" rows="7" placeholder="Paste the SMS text here" aria-describedby="msg-err"></textarea><div id="msg-err" class="field-error" role="alert"></div></div>
+          <div class="grid g2">
+            <div class="field"><label for="sender">Sender ID or phone number</label><input id="sender" name="sender" type="text" autocomplete="off" placeholder="e.g. MPESA or 0712345678" maxlength="40"><div class="hint">Optional but improves accuracy: official notices come from the MPESA sender ID.</div></div>
+            <div class="field"><label for="category">Message category (optional)</label><select id="category"><option value="">Not specified</option></select></div>
+          </div>
+          <div class="field"><label class="check"><input type="checkbox" id="save" checked> Save this analysis to history (stored in this browser only)</label></div>
+          <div class="btn-row"><button class="btn btn-primary" type="submit" id="analyse">Analyse Message</button><button class="btn btn-secondary" type="button" id="clear">Clear Input</button></div>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+        <h3>Sample message</h3>
+        <div class="field"><label for="sample-select">Demonstration library</label><select id="sample-select"></select></div>
+        <div class="btn-row"><button class="btn btn-secondary" type="button" id="load-sample">Load Sample Message</button><button class="btn btn-ghost" type="button" id="browse">Browse library</button></div>
+        <p class="hint" id="sample-note"></p>
+      </section>
+      <section aria-labelledby="res-title">
+        <h2 id="res-title" class="sr-only">Analysis report</h2>
+        <div id="result" aria-live="polite"><div class="empty"><h3>No analysis yet</h3><p>Enter a message, or load a sample, then choose Analyse Message. The report will appear here.</p></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/bundle.js"></script>
+<script src="core/EntityExtractor.js"></script><script src="core/Stemmer.js"></script><script src="core/NgramAnalyzer.js"></script><script src="core/FraudScorer.js"></script>
+<script src="core/NLPEngine.js"></script><script src="core/InferenceEngine.js"></script><script src="core/XAIEngine.js"></script>
+<script src="modules/AnalysisManager.js"></script><script src="modules/HistoryManager.js"></script><script src="modules/KnowledgeBaseStore.js"></script><script src="modules/ReportGenerator.js"></script>
+<script src="assets/js/app.js"></script><script src="assets/js/charts.js"></script><script src="assets/js/report-view.js"></script>
+<script src="assets/js/pages/analysis.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+Line/branch coverage measured with c8 (Node V8 coverage) while running: node tests/run-node.js
+Files included: core/*, modules/* (except documentation generator files), aframe/components/scene-state.js.
+Not measured: UI page scripts, A-Frame components other than scene-state, documentation generator modules. Measured on 2026-12-11.
+
+------------------------|---------|----------|---------|---------|----------------------------------
+File                    | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                
+------------------------|---------|----------|---------|---------|----------------------------------
+All files               |   97.25 |     83.8 |   90.78 |   97.25 |                                  
+ aframe/components      |     100 |       75 |     100 |     100 |                                  
+  scene-state.js        |     100 |       75 |     100 |     100 | 9-16,27,48,70-77                 
+ core                   |   98.84 |    86.82 |   98.82 |   98.84 |                                  
+  EntityExtractor.js    |   97.59 |     76.1 |     100 |   97.59 | 139,144-149                      
+  FraudScorer.js        |     100 |    89.47 |     100 |     100 | 21,58,75-85                      
+  InferenceEngine.js    |   95.05 |    79.13 |   88.88 |   95.05 | 59,72-79                         
+  NLPEngine.js          |     100 |    89.11 |     100 |     100 | ...7,383-384,398-399,403-405,415 
+  NgramAnalyzer.js      |     100 |    83.33 |     100 |     100 | 9,16,38,44-46,89                 
+  Stemmer.js            |     100 |    92.85 |     100 |     100 | 11,31,44-45,50,94-96,136         
+  XAIEngine.js          |     100 |    92.44 |     100 |     100 | ...85,89,116,120,124,167,176-183 
+ modules                |   91.25 |    65.43 |   76.47 |   91.25 |                                  
+  AnalysisManager.js    |     100 |    70.37 |     100 |     100 | 9-10,20,28,46,53,77              
+  HistoryManager.js     |   89.61 |    55.55 |   73.33 |   89.61 | 23-26,43-46                      
+  KnowledgeBaseStore.js |   68.33 |    66.66 |      40 |   68.33 | 19-27,30-31,41-45,52-54          
+  ReportGenerator.js    |     100 |    59.25 |     100 |     100 | 8-14,19-31,45-46,54,58,60-63,80  
+  SourceCodeExporter.js |   92.45 |    83.33 |   81.81 |   92.45 | 94-101                           
+------------------------|---------|----------|---------|---------|----------------------------------

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis History - M-Pesa SMS Fraud Detector</title>
+<meta name="description" content="Searchable history of analysed SMS messages stored in this browser, with filters, full analysis view, export and delete.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>(function(){try{var t=localStorage.getItem('smsfd.theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><div class="container"><p class="alert alert-danger">This application needs JavaScript.</p></div></noscript>
+<main id="main">
+  <div class="container">
+    <div class="page-head"><h1>Analysis History</h1><p>Previously analysed messages. Records live in this browser only (localStorage): clearing site data, a private window or another device means they are not available.</p></div>
+    <div class="card no-print">
+      <div class="grid g2" style="align-items:end">
+        <div class="field" style="margin:0"><label for="search">Search by reference, sender, message text, rule or technique</label><input id="search" type="search" placeholder="Search history" autocomplete="off"></div>
+        <div class="btn-row" role="group" aria-label="Filter by classification" id="filters"></div>
+      </div>
+      <div class="btn-row" style="margin-top:12px"><button type="button" class="btn btn-secondary btn-sm" id="export-all">Export history (JSON)</button><button type="button" class="btn btn-danger btn-sm" id="clear-all">Clear all history</button><span class="small muted" id="count" aria-live="polite"></span></div>
+    </div>
+    <div id="list" style="margin-top:16px"></div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/bundle.js"></script>
+<script src="core/EntityExtractor.js"></script><script src="core/Stemmer.js"></script><script src="core/NgramAnalyzer.js"></script><script src="core/FraudScorer.js"></script>
+<script src="core/NLPEngine.js"></script><script src="core/InferenceEngine.js"></script><script src="core/XAIEngine.js"></script>
+<script src="modules/AnalysisManager.js"></script><script src="modules/HistoryManager.js"></script><script src="modules/KnowledgeBaseStore.js"></script><script src="modules/ReportGenerator.js"></script>
+<script src="assets/js/app.js"></script><script src="assets/js/charts.js"></script><script src="assets/js/report-view.js"></script>
+<script src="assets/js/pages/history.js"></script>
+</body>
+</html>

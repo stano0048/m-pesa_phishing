@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Security Operations Centre - M-Pesa SMS Fraud Detector</title>
+<meta name="description" content="An interactive A-Frame 3D security operations centre that visualises the live analysis of an SMS: NLP pipeline, threat markers, gauges, rules and explanation.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>(function(){try{var t=localStorage.getItem('smsfd.theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<style>
+  .soc-wrap { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+  .soc-stage { position: relative; height: min(72vh, 720px); min-height: 380px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+  .soc-stage a-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .soc-hint { position: absolute; left: 10px; bottom: 10px; z-index: 5; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: .82rem; max-width: calc(100% - 20px); pointer-events: none; }
+  #nowebgl { display: none; }
+  .view-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 960px) { .soc-wrap { grid-template-columns: 1fr; } .soc-stage { height: 60vh; } }
+</style>
+<script src="assets/js/vendor/aframe.min.js"></script>
+<script src="aframe/components/scene-state.js"></script>
+<script src="aframe/components/painters.js"></script>
+<script src="aframe/components/canvas-panel.js"></script>
+<script src="aframe/components/threat-gauge.js"></script>
+<script src="aframe/components/threat-markers.js"></script>
+<script src="aframe/components/nlp-pipeline.js"></script>
+<script src="aframe/components/phone-sms.js"></script>
+<script src="aframe/scenes/soc-scene.js"></script>
+<script src="aframe/components/soc-controller.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><div class="container"><p class="alert alert-danger">This application needs JavaScript.</p></div></noscript>
+<main id="main">
+  <div class="container" style="max-width:1400px">
+    <div class="page-head"><h1>3D Security Operations Centre</h1><p>Submit an SMS and watch it travel through the NLP pipeline. Every panel, gauge and marker is driven by the real analysis result; nothing in the scene is pre-scripted.</p></div>
+    <div class="soc-wrap">
+      <section class="card" aria-labelledby="ctl-title">
+        <h2 id="ctl-title" style="font-size:1.1rem">Analyse a message</h2>
+        <div class="field"><label for="sample">Sample message (fictional)</label><select id="sample"><option value="">Choose a sample...</option></select></div>
+        <div class="field"><label for="msg">SMS message</label><textarea id="msg" rows="5" placeholder="Paste an SMS here. Do not paste real PINs or codes."></textarea><div class="field-error" id="err" role="alert"></div></div>
+        <div class="field"><label for="sender">Sender (optional)</label><input id="sender" type="text" maxlength="40" autocomplete="off"></div>
+        <div class="btn-row"><button type="button" class="btn btn-primary" id="go">Analyse in 3D</button><button type="button" class="btn btn-secondary" id="again">Replay pipeline</button></div>
+        <h3 style="font-size:1rem;margin-top:18px">Camera viewpoints</h3>
+        <div class="view-btns" id="views"></div>
+        <p class="hint">Mouse: drag to look, W A S D to move, click the phone, rules and explanation panels to change their page. Touch: drag to look; use the viewpoint buttons to move.</p>
+        <h3 style="font-size:1rem;margin-top:18px">Scene summary (text)</h3>
+        <div id="summary" class="small" aria-live="polite">No message analysed yet.</div>
+      </section>
+      <section aria-label="3D scene">
+        <div id="nowebgl" class="alert alert-warn" role="alert"><strong>3D view unavailable.</strong> This browser or device cannot create a WebGL context. The full analysis is still available in the <a href="analysis.html">Analysis Workspace</a>, and the text summary at the left describes what the scene would show.</div>
+        <div class="soc-stage" id="stage">
+          <a-scene soc-controller embedded vr-mode-ui="enabled: false" renderer="antialias: true; colorManagement: true" cursor="rayOrigin: mouse" raycaster="objects: .clickable; far: 30" loading-screen="enabled: false"></a-scene>
+          <div class="soc-hint">Drag to look, WASD to move, click panels to interact</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/bundle.js"></script>
+<script src="core/EntityExtractor.js"></script><script src="core/Stemmer.js"></script><script src="core/NgramAnalyzer.js"></script><script src="core/FraudScorer.js"></script>
+<script src="core/NLPEngine.js"></script><script src="core/InferenceEngine.js"></script><script src="core/XAIEngine.js"></script>
+<script src="modules/AnalysisManager.js"></script><script src="modules/HistoryManager.js"></script><script src="modules/KnowledgeBaseStore.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/soc.js"></script>
+</body>
+</html>

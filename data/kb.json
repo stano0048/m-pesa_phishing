@@ -1,0 +1,2134 @@
+{
+ "meta": {
+  "name": "M-Pesa SMS Fraud Knowledge Base",
+  "version": "1.0.0",
+  "cfRange": [
+   -1,
+   1
+  ],
+  "thresholds": {
+   "suspicious": 35,
+   "highRisk": 65
+  },
+  "description": "Declarative production rules (IF conditions THEN action with Certainty Factor). Derive rules (cf 0) assert intermediate signals used by scoring rules through forward chaining. Scoring rules in the same group are alternative evidence for the same behaviour and are not added together.",
+  "designPrinciples": [
+   "Suspicious-class scoring rules have CF <= 0.60 and High-Risk-class rules have CF >= 0.75, so one rule alone never jumps a class.",
+   "Weak contextual evidence (generic greeting, shouting, template similarity, phone verification) is capped at CF 0.40: any two such rules combine to 0.64, below the High Risk threshold of 0.65.",
+   "Rules in the same group are alternatives for one behaviour; only the strongest counts (see FraudScorer).",
+   "Legitimacy rules carry negative CFs and are discounted by 60 percent when a critical credential/USSD rule fires."
+  ]
+ },
+ "groups": {
+  "IMP": "Impersonation",
+  "REV": "Fake reversal",
+  "FUL": "Fuliza upgrade",
+  "CARE": "Customer-care callback",
+  "CRED": "Credential harvesting",
+  "SND": "Sender identity",
+  "USSD": "USSD instruction",
+  "PAY": "Payment demand",
+  "PRIZE": "Prize scam",
+  "LINK": "Link phishing",
+  "COER": "Urgency and coercion",
+  "STRUCT": "Structural anomaly",
+  "SIM": "Pattern similarity",
+  "LEG": "Legitimacy evidence",
+  "DERIVE": "Derived signals"
+ },
+ "rules": [
+  {
+   "id": "D01",
+   "name": "Derive: brand claim",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "The message names M-Pesa, Safaricom, Fuliza or another financial brand (or an obfuscated spelling of one).",
+   "conditions": {
+    "any": [
+     {
+      "fact": "lex.brand_mpesa",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "lex.brand_safaricom",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "lex.brand_fuliza",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "lex.brand_bank",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "struct.obfuscated_brand"
+     }
+    ]
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.brand_claim": true
+    }
+   },
+   "explanation": "A financial brand is referenced, so the message may be presenting itself as coming from that organisation."
+  },
+  {
+   "id": "D02",
+   "name": "Derive: unofficial origin",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "A sender was supplied and it is not on the official sender reference list.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "sender.known"
+     },
+     {
+      "not": {
+       "fact": "sender.official"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.unofficial_origin": true
+    }
+   },
+   "explanation": "The sender identifier is not an official M-Pesa or Safaricom sender ID."
+  },
+  {
+   "id": "D03",
+   "name": "Derive: security advice",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 110,
+   "enabled": true,
+   "cf": 0,
+   "description": "The message contains an anti-fraud warning such as 'never share your PIN'.",
+   "conditions": {
+    "fact": "lex.warning",
+    "op": ">=",
+    "value": 0.6
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.security_advice": true
+    }
+   },
+   "explanation": "Warning language (for example 'we will never ask for your PIN') indicates safety advice rather than a request."
+  },
+  {
+   "id": "D04",
+   "name": "Derive: credential request",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "A PIN, OTP or confidential item is mentioned together with an action verb asking the reader to provide it.",
+   "conditions": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "lex.pin",
+        "op": ">=",
+        "value": 0.6
+       },
+       {
+        "fact": "lex.otp",
+        "op": ">=",
+        "value": 0.6
+       },
+       {
+        "fact": "lex.confidential",
+        "op": ">=",
+        "value": 0.7
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "fact": "lex.credential_verb",
+        "op": ">=",
+        "value": 0.4
+       },
+       {
+        "fact": "lex.verify",
+        "op": ">=",
+        "value": 0.6
+       }
+      ]
+     },
+     {
+      "not": {
+       "fact": "signal.security_advice"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.credential_request": true
+    }
+   },
+   "explanation": "The message asks the reader to supply a confidential credential."
+  },
+  {
+   "id": "D05",
+   "name": "Derive: callback request",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "An unofficial telephone number appears in a calling or contacting context.",
+   "conditions": {
+    "fact": "ent.phone_callback_count",
+    "op": ">=",
+    "value": 1
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.callback_request": true
+    }
+   },
+   "explanation": "The reader is asked to contact a number that is not on the official reference list."
+  },
+  {
+   "id": "D06",
+   "name": "Derive: payment demand",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "Payment or fee language appears together with a payment destination or amount.",
+   "conditions": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "lex.payment_request",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "lex.fee",
+        "op": ">=",
+        "value": 0.5
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "fact": "ent.paybill_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.till_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.phone_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.amount_count",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.payment_demand": true
+    }
+   },
+   "explanation": "The reader is asked to send money to a specified destination."
+  },
+  {
+   "id": "D07",
+   "name": "Derive: pressure",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "Fuzzy urgency and coercion indicate high pressure on the reader.",
+   "conditions": {
+    "any": [
+     {
+      "fact": "fuzzy.pressure",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "all": [
+       {
+        "fact": "fuzzy.urgency",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "fuzzy.coercion",
+        "op": ">=",
+        "value": 0.4
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.pressure": true
+    }
+   },
+   "explanation": "Urgency and coercion language is strong enough to count as pressure tactics."
+  },
+  {
+   "id": "D08",
+   "name": "Derive: confirmation-like text",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "The message imitates an M-Pesa confirmation (complete template, or valid code with confirmation wording and an amount).",
+   "conditions": {
+    "any": [
+     {
+      "fact": "struct.confirm_complete"
+     },
+     {
+      "all": [
+       {
+        "fact": "lex.genuine_marker",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "ent.txn_valid_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.amount_count",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.confirmation_like": true
+    }
+   },
+   "explanation": "The text is shaped like an M-Pesa transaction confirmation."
+  },
+  {
+   "id": "D09",
+   "name": "Derive: mistaken-transfer claim",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "The sender claims money was sent by mistake and asks for it back.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.mistaken",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "fact": "lex.reversal_request",
+      "op": ">=",
+      "value": 0.5
+     }
+    ]
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.mistaken_transfer_claim": true
+    }
+   },
+   "explanation": "A mistaken-payment story combined with a request to return funds is the core of the reversal scam."
+  },
+  {
+   "id": "D10",
+   "name": "Derive: account threat",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "The message threatens suspension, blocking or similar consequences.",
+   "conditions": {
+    "any": [
+     {
+      "fact": "lex.suspension",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "lex.threat",
+      "op": ">=",
+      "value": 0.7
+     }
+    ]
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.account_threat": true
+    }
+   },
+   "explanation": "The reader is threatened with loss of service or legal consequences."
+  },
+  {
+   "id": "D11",
+   "name": "Derive: prize claim",
+   "category": "Derived signals",
+   "group": "DERIVE",
+   "priority": 100,
+   "enabled": true,
+   "cf": 0,
+   "description": "The message announces a prize, reward or lottery win.",
+   "conditions": {
+    "fact": "lex.prize",
+    "op": ">=",
+    "value": 0.6
+   },
+   "action": {
+    "type": "derive",
+    "assert": {
+     "signal.prize_claim": true
+    }
+   },
+   "explanation": "Prize or winner language is present."
+  },
+  {
+   "id": "R01",
+   "name": "Official voice from personal mobile number",
+   "category": "M-Pesa impersonation",
+   "group": "IMP",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "A message that speaks as Safaricom/M-Pesa but is sent from an ordinary personal mobile number.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.brand_claim"
+     },
+     {
+      "fact": "sender.personal"
+     },
+     {
+      "fact": "lex.official_voice",
+      "op": ">=",
+      "value": 0.5
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Impersonation of an official entity"
+   },
+   "explanation": "Official M-Pesa and Safaricom notices are not sent from personal mobile numbers, so an official tone from one is a strong impersonation signal."
+  },
+  {
+   "id": "R02",
+   "name": "Look-alike sender ID claiming a brand",
+   "category": "M-Pesa impersonation",
+   "group": "IMP",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "The sender ID closely resembles an official ID without matching it, and the message claims a financial brand.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "sender.mimic"
+     },
+     {
+      "fact": "signal.brand_claim"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Spoofed or look-alike sender ID"
+   },
+   "explanation": "A sender ID that nearly matches MPESA or SAFARICOM is a common spoofing tactic."
+  },
+  {
+   "id": "R03",
+   "name": "Obfuscated brand spelling with a request",
+   "category": "M-Pesa impersonation",
+   "group": "IMP",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "A brand name is disguised with symbols or digits and combined with official wording, pressure, a callback or a credential request.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "struct.obfuscated_brand"
+     },
+     {
+      "any": [
+       {
+        "fact": "lex.official_voice",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "signal.pressure"
+       },
+       {
+        "fact": "signal.callback_request"
+       },
+       {
+        "fact": "signal.credential_request"
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Brand name obfuscation"
+   },
+   "explanation": "Disguising a brand spelling (for example S@faricom) is used to evade filters while still looking official."
+  },
+  {
+   "id": "R04",
+   "name": "Mistaken transfer claim with contact or payment destination",
+   "category": "Fake transaction reversals",
+   "group": "REV",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.75,
+   "description": "The sender says money was sent by mistake and supplies a phone number, Paybill or Till for the refund.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.mistaken_transfer_claim"
+     },
+     {
+      "any": [
+       {
+        "fact": "ent.phone_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.paybill_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.till_count",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Fake mistaken-payment reversal request"
+   },
+   "explanation": "The classic reversal scam claims a mistaken deposit and asks for the money back to a specified destination."
+  },
+  {
+   "id": "R05",
+   "name": "Forged confirmation plus return request from unofficial sender",
+   "category": "Fake transaction reversals",
+   "group": "REV",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.85,
+   "description": "A confirmation-style text with a mistaken-payment claim and return request, sent from a sender that is not official.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.confirmation_like"
+     },
+     {
+      "fact": "signal.mistaken_transfer_claim"
+     },
+     {
+      "fact": "sender.known"
+     },
+     {
+      "not": {
+       "fact": "sender.official"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Forged transaction confirmation"
+   },
+   "explanation": "Real M-Pesa confirmations come from the MPESA sender ID and never ask the recipient to send money back."
+  },
+  {
+   "id": "R06",
+   "name": "Reversal request under time pressure",
+   "category": "Fake transaction reversals",
+   "group": "REV",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "A direct request to reverse or return a transaction combined with urgency.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.reversal_request",
+      "op": ">=",
+      "value": 0.7
+     },
+     {
+      "fact": "fuzzy.urgency",
+      "op": ">=",
+      "value": 0.5
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Urgent reversal demand"
+   },
+   "explanation": "Pushing the reader to reverse a transaction quickly leaves no time to verify."
+  },
+  {
+   "id": "R07",
+   "name": "Code-switched reversal request",
+   "category": "Fake transaction reversals",
+   "group": "REV",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "Swahili/Sheng and English are mixed in a reversal request that includes a number, pressure or a mistaken-payment claim.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "struct.mixed_language"
+     },
+     {
+      "fact": "lex.reversal_request",
+      "op": ">=",
+      "value": 0.7
+     },
+     {
+      "any": [
+       {
+        "fact": "ent.phone_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "signal.pressure"
+       },
+       {
+        "fact": "lex.mistaken",
+        "op": ">=",
+        "value": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Code-switched reversal scam"
+   },
+   "explanation": "Scammers use local Kiswahili and Sheng phrasing to sound like an ordinary subscriber."
+  },
+  {
+   "id": "R08",
+   "name": "Fuliza limit upgrade requiring a fee",
+   "category": "Fraudulent Fuliza upgrades",
+   "group": "FUL",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.88,
+   "description": "A Fuliza limit upgrade offer that demands an upfront fee or deposit.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.fuliza",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "lex.upgrade",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "fact": "lex.fee",
+      "op": ">=",
+      "value": 0.5
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Advance-fee Fuliza upgrade"
+   },
+   "explanation": "A limit upgrade never requires the customer to pay a fee first."
+  },
+  {
+   "id": "R09",
+   "name": "Fuliza upgrade with callback, link or payment destination",
+   "category": "Fraudulent Fuliza upgrades",
+   "group": "FUL",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.85,
+   "description": "A Fuliza upgrade offer that directs the reader to call a number, open a suspicious link, pay to a Paybill/Till or share credentials.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.fuliza",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "lex.upgrade",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "any": [
+       {
+        "fact": "signal.callback_request"
+       },
+       {
+        "fact": "ent.url_suspicious",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "signal.credential_request"
+       },
+       {
+        "fact": "ent.paybill_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.till_count",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Fraudulent Fuliza upgrade"
+   },
+   "explanation": "Fuliza upgrade lures routinely route victims to a fraudster's number, link or payment account."
+  },
+  {
+   "id": "R10",
+   "name": "Fuliza upgrade offer from unofficial sender",
+   "category": "Fraudulent Fuliza upgrades",
+   "group": "FUL",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "A Fuliza upgrade offer whose sender is not official.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.fuliza",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "lex.upgrade",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "fact": "sender.known"
+     },
+     {
+      "not": {
+       "fact": "sender.official"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Fuliza upgrade lure from unofficial sender"
+   },
+   "explanation": "Genuine Fuliza notifications are delivered through the official M-Pesa sender ID."
+  },
+  {
+   "id": "R11",
+   "name": "Customer-care claim with unofficial callback number",
+   "category": "Fake customer-care numbers",
+   "group": "CARE",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "The message presents itself as customer care and asks the reader to call a number that is not on the official reference list.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.callback_request"
+     },
+     {
+      "fact": "lex.customer_care",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "fact": "signal.brand_claim"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Fake customer-care callback"
+   },
+   "explanation": "Fraudsters publish personal mobile numbers as 'customer care' to take over the conversation."
+  },
+  {
+   "id": "R12",
+   "name": "Customer-care callback from unofficial sender",
+   "category": "Fake customer-care numbers",
+   "group": "CARE",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.8,
+   "description": "Customer-care wording and a callback number delivered from a sender that is not official.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.customer_care",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "fact": "signal.callback_request"
+     },
+     {
+      "fact": "sender.known"
+     },
+     {
+      "not": {
+       "fact": "sender.official"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Fake customer-care callback"
+   },
+   "explanation": "Both the sender and the callback number fail the official-source checks."
+  },
+  {
+   "id": "R13",
+   "name": "Brand message demanding a call to a personal number under pressure",
+   "category": "Fake customer-care numbers",
+   "group": "CARE",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "A brand-bearing message pushes the reader to call an unofficial number while applying pressure.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.brand_claim"
+     },
+     {
+      "fact": "ent.phone_callback_count",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "fact": "signal.pressure"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Pressure to call an unofficial number"
+   },
+   "explanation": "Urgency plus an unofficial callback number is a social-engineering pattern."
+  },
+  {
+   "id": "R14",
+   "name": "PIN request in a brand message",
+   "category": "PIN and OTP harvesting",
+   "group": "CRED",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.8,
+   "critical": true,
+   "description": "A brand-bearing message that asks the reader to provide or verify their PIN.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.pin",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "signal.credential_request"
+     },
+     {
+      "fact": "signal.brand_claim"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "PIN harvesting"
+   },
+   "explanation": "M-Pesa and Safaricom state that they never ask customers for their PIN."
+  },
+  {
+   "id": "R15",
+   "name": "OTP or verification code request",
+   "category": "PIN and OTP harvesting",
+   "group": "CRED",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.75,
+   "critical": true,
+   "description": "The message asks the reader to send or read out a one-time or verification code.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.otp",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "signal.credential_request"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "OTP harvesting"
+   },
+   "explanation": "One-time codes authorise transactions or account takeovers and must never be shared."
+  },
+  {
+   "id": "R16",
+   "name": "Credential request under pressure",
+   "category": "PIN and OTP harvesting",
+   "group": "CRED",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.88,
+   "critical": true,
+   "description": "A request for a PIN, OTP or other confidential item combined with urgency or coercion.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.credential_request"
+     },
+     {
+      "fact": "signal.pressure"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Credential harvesting under pressure"
+   },
+   "explanation": "Legitimate services do not combine credential requests with threats or deadlines."
+  },
+  {
+   "id": "R17",
+   "name": "Credential request from unofficial sender",
+   "category": "Sender identity anomalies",
+   "group": "SND",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.85,
+   "critical": true,
+   "description": "A credential request delivered by a sender that is not on the official reference list.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.credential_request"
+     },
+     {
+      "fact": "signal.unofficial_origin"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Credential harvesting from unofficial sender"
+   },
+   "explanation": "A confidential-information request from a non-official sender fails both the content and source checks."
+  },
+  {
+   "id": "R18",
+   "name": "USSD string with embedded number or amount",
+   "category": "Malicious USSD instructions",
+   "group": "USSD",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.85,
+   "critical": true,
+   "description": "A USSD string that embeds a telephone number or amount, supplied alongside an instruction to dial it.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "ent.ussd_embedded_number",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "any": [
+       {
+        "fact": "lex.ussd_action",
+        "op": ">=",
+        "value": 0.4
+       },
+       {
+        "fact": "signal.brand_claim"
+       },
+       {
+        "fact": "signal.pressure"
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Malicious USSD transfer instruction"
+   },
+   "explanation": "Dialling a USSD string that contains a stranger's number can transfer money or hand over control of the line."
+  },
+  {
+   "id": "R19",
+   "name": "Call-forwarding USSD instruction",
+   "category": "Malicious USSD instructions",
+   "group": "USSD",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.9,
+   "critical": true,
+   "description": "A USSD call-forwarding code (for example *21* or **21*) that redirects calls to another number.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "ent.ussd_forwarding",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "any": [
+       {
+        "fact": "lex.ussd_action",
+        "op": ">=",
+        "value": 0.4
+       },
+       {
+        "fact": "signal.brand_claim"
+       },
+       {
+        "fact": "signal.pressure"
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Call-forwarding hijack"
+   },
+   "explanation": "Forwarding codes divert calls and verification calls to the attacker."
+  },
+  {
+   "id": "R20",
+   "name": "Unrecognised USSD code under pressure",
+   "category": "Malicious USSD instructions",
+   "group": "USSD",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "critical": false,
+   "description": "A USSD code that is not on the reference list of common service menus, delivered with pressure language.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "ent.ussd_unknown",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "fact": "signal.pressure"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Unrecognised USSD instruction"
+   },
+   "explanation": "Unfamiliar USSD codes pushed urgently should be verified with the network operator before use."
+  },
+  {
+   "id": "R21",
+   "name": "Advance fee to a Paybill, Till or personal number",
+   "category": "Suspicious payment requests",
+   "group": "PAY",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.8,
+   "description": "A fee, prize, upgrade or reversal story that ends with a request to pay to a Paybill, Till or personal mobile number.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.payment_demand"
+     },
+     {
+      "any": [
+       {
+        "fact": "ent.paybill_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.till_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.mobile_in_body",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "fact": "lex.fee",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "lex.prize",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "lex.fuliza",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "lex.reversal_request",
+        "op": ">=",
+        "value": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Advance-fee payment demand"
+   },
+   "explanation": "Requiring payment before delivering a benefit is the signature of advance-fee fraud."
+  },
+  {
+   "id": "R22",
+   "name": "Payment demand to personal mobile number under pressure",
+   "category": "Suspicious payment requests",
+   "group": "PAY",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "A request to send money to a personal mobile number combined with urgency or coercion.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.payment_request",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "fact": "ent.mobile_in_body",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "fact": "signal.pressure"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Urgent payment to personal number"
+   },
+   "explanation": "Urgent requests to pay an individual's number are a frequent scam pattern."
+  },
+  {
+   "id": "R23",
+   "name": "Code-switched urgency with money request",
+   "category": "Suspicious payment requests",
+   "group": "PAY",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.55,
+   "description": "Mixed English and Kiswahili/Sheng text applying urgency to a payment or reversal request.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "struct.mixed_language"
+     },
+     {
+      "fact": "fuzzy.urgency",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "any": [
+       {
+        "fact": "lex.payment_request",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "lex.reversal_request",
+        "op": ">=",
+        "value": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Urgent money request in local language mix"
+   },
+   "explanation": "Urgency applied to a money request in conversational language is a manipulation signal."
+  },
+  {
+   "id": "R24",
+   "name": "Prize claim requiring payment or contact",
+   "category": "Suspicious payment requests",
+   "group": "PRIZE",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.85,
+   "description": "A prize or lottery announcement that asks for a payment, fee or callback.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.prize_claim"
+     },
+     {
+      "any": [
+       {
+        "fact": "signal.payment_demand"
+       },
+       {
+        "fact": "signal.callback_request"
+       },
+       {
+        "fact": "lex.fee",
+        "op": ">=",
+        "value": 0.5
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Prize and lottery scam"
+   },
+   "explanation": "Real prizes do not require the winner to pay or call a personal number first."
+  },
+  {
+   "id": "R25",
+   "name": "Prize claim in a brand message",
+   "category": "Suspicious payment requests",
+   "group": "PRIZE",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.5,
+   "description": "Prize or winner language together with a financial brand.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.prize_claim"
+     },
+     {
+      "fact": "signal.brand_claim"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Unsolicited promotion claim"
+   },
+   "explanation": "Unsolicited prize notices that use a brand name are frequently fraudulent."
+  },
+  {
+   "id": "R26",
+   "name": "Suspicious link in a brand message",
+   "category": "Fraudulent links",
+   "group": "LINK",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.8,
+   "description": "A link with suspicious characteristics (shortener, unusual TLD, IP host, look-alike domain) in a message that names a brand.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "ent.url_suspicious",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "fact": "signal.brand_claim"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Phishing link"
+   },
+   "explanation": "Official links use the organisation's own domain; disguised links lead to credential-stealing pages."
+  },
+  {
+   "id": "R27",
+   "name": "Shortened link with an action request",
+   "category": "Fraudulent links",
+   "group": "LINK",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "A URL shortener hides the destination and the message tells the reader to click or open it.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "ent.url_shortener",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "fact": "lex.link_action",
+      "op": ">=",
+      "value": 0.4
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Hidden link destination"
+   },
+   "explanation": "A shortener conceals where the link really goes."
+  },
+  {
+   "id": "R28",
+   "name": "Look-alike brand domain",
+   "category": "Fraudulent links",
+   "group": "LINK",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.85,
+   "description": "The domain contains a brand keyword but is not an official domain.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "ent.url_lookalike",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "any": [
+       {
+        "fact": "signal.brand_claim"
+       },
+       {
+        "fact": "lex.link_action",
+        "op": ">=",
+        "value": 0.3
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Look-alike domain"
+   },
+   "explanation": "Domains such as safaricom-support.example impersonate the brand without belonging to it."
+  },
+  {
+   "id": "R29",
+   "name": "Verification link on a non-official domain",
+   "category": "Fraudulent links",
+   "group": "LINK",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "A message asks the reader to click a link to verify, update or log in, and the link is not an official domain.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "ent.url_count",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "fact": "lex.link_action",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "fact": "lex.verify",
+      "op": ">=",
+      "value": 0.4
+     },
+     {
+      "fact": "ent.url_official",
+      "op": "==",
+      "value": 0
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Account-verification phishing"
+   },
+   "explanation": "Account verification through a link in an SMS is a standard phishing lure."
+  },
+  {
+   "id": "R30",
+   "name": "Suspension threat with a deadline",
+   "category": "Urgency and coercion",
+   "group": "COER",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "The message threatens suspension or blocking and applies urgency.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.account_threat"
+     },
+     {
+      "fact": "fuzzy.urgency",
+      "op": ">=",
+      "value": 0.5
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Threat of account suspension"
+   },
+   "explanation": "Threats with deadlines are designed to stop the reader from checking the claim."
+  },
+  {
+   "id": "R31",
+   "name": "High fuzzy pressure (scaled by pressure degree)",
+   "category": "Urgency and coercion",
+   "group": "COER",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "scaleBy": "fuzzy.pressure",
+   "description": "Fuzzy coercion and urgency are both high. The Certainty Factor is multiplied by the fuzzy pressure membership.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "fuzzy.coercion",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "fuzzy.urgency",
+      "op": ">=",
+      "value": 0.4
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Urgency and coercion"
+   },
+   "explanation": "The degree of pressure itself is evidence of manipulation, scaled by how strong the language is."
+  },
+  {
+   "id": "R32",
+   "name": "Threat combined with a request for confidential information",
+   "category": "Urgency and coercion",
+   "group": "COER",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.8,
+   "description": "Threatening language together with a confidential item.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "fuzzy.threat",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "fact": "lex.confidential",
+      "op": ">=",
+      "value": 0.6
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Threat-driven information theft"
+   },
+   "explanation": "Fear is used to extract confidential information."
+  },
+  {
+   "id": "R33",
+   "name": "Secrecy demand",
+   "category": "Urgency and coercion",
+   "group": "COER",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "The reader is told not to tell anyone while a brand, credential request or payment demand is present.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.secrecy",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "any": [
+       {
+        "fact": "signal.brand_claim"
+       },
+       {
+        "fact": "signal.credential_request"
+       },
+       {
+        "fact": "signal.payment_demand"
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Isolation and secrecy"
+   },
+   "explanation": "Secrecy requests prevent victims from getting a second opinion."
+  },
+  {
+   "id": "R34",
+   "name": "Transaction confirmation from a personal mobile number",
+   "category": "Sender identity anomalies",
+   "group": "SND",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "Text shaped like an M-Pesa confirmation but sent from a personal mobile number instead of the official sender ID.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.confirmation_like"
+     },
+     {
+      "fact": "sender.personal"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Forged confirmation from personal number"
+   },
+   "explanation": "Genuine M-Pesa confirmations arrive from the MPESA sender ID, not from a personal number."
+  },
+  {
+   "id": "R35",
+   "name": "Brand message from personal number with a financial request",
+   "category": "Sender identity anomalies",
+   "group": "SND",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.8,
+   "description": "A brand-bearing message from a personal mobile number that asks for a reversal, payment, credential or callback.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.brand_claim"
+     },
+     {
+      "fact": "sender.personal"
+     },
+     {
+      "any": [
+       {
+        "fact": "lex.reversal_request",
+        "op": ">=",
+        "value": 0.5
+       },
+       {
+        "fact": "signal.payment_demand"
+       },
+       {
+        "fact": "signal.credential_request"
+       },
+       {
+        "fact": "signal.callback_request"
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "high_risk",
+    "technique": "Personal-number impersonation with financial request"
+   },
+   "explanation": "Financial institutions do not make reversal, payment or credential requests from personal numbers."
+  },
+  {
+   "id": "R36",
+   "name": "International sender claiming a local brand",
+   "category": "Sender identity anomalies",
+   "group": "SND",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.55,
+   "description": "A sender with a non-Kenyan international number references M-Pesa, Safaricom or Fuliza.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "sender.intl"
+     },
+     {
+      "fact": "signal.brand_claim"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Foreign sender claiming local brand"
+   },
+   "explanation": "Kenyan mobile-money notices do not originate from foreign personal numbers."
+  },
+  {
+   "id": "R37",
+   "name": "Confirmation wording without a valid transaction code",
+   "category": "Structural anomalies",
+   "group": "STRUCT",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "The text says 'Confirmed' and mentions an amount but has no valid 10-character M-Pesa code.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "struct.confirm_keyword"
+     },
+     {
+      "fact": "ent.amount_count",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "fact": "ent.txn_valid_count",
+      "op": "==",
+      "value": 0
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Forged transaction message"
+   },
+   "explanation": "Every genuine M-Pesa confirmation starts with a 10-character alphanumeric transaction code."
+  },
+  {
+   "id": "R38",
+   "name": "Generic greeting with a request",
+   "category": "Structural anomalies",
+   "group": "STRUCT",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.4,
+   "description": "A generic greeting (for example 'Dear customer') followed by a credential, payment or callback request from a non-official sender.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "struct.generic_greeting"
+     },
+     {
+      "any": [
+       {
+        "fact": "signal.credential_request"
+       },
+       {
+        "fact": "signal.payment_demand"
+       },
+       {
+        "fact": "signal.callback_request"
+       }
+      ]
+     },
+     {
+      "not": {
+       "fact": "sender.official"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Mass-mailed generic approach"
+   },
+   "explanation": "Bulk phishing uses generic greetings because the sender does not know the recipient."
+  },
+  {
+   "id": "R39",
+   "name": "Shouting with pressure",
+   "category": "Structural anomalies",
+   "group": "STRUCT",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.4,
+   "description": "A high proportion of capital letters, repeated exclamation marks and pressure language.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "struct.caps_ratio",
+      "op": ">=",
+      "value": 0.4
+     },
+     {
+      "fact": "struct.exclaim_count",
+      "op": ">=",
+      "value": 2
+     },
+     {
+      "fact": "signal.pressure"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Alarmist formatting"
+   },
+   "explanation": "Alarmist typography adds emotional pressure."
+  },
+  {
+   "id": "R40",
+   "name": "High similarity to a known fraud pattern",
+   "category": "Structural anomalies",
+   "group": "SIM",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.4,
+   "description": "TF-IDF cosine similarity to a fraud prototype is high, clearly exceeds similarity to genuine prototypes, and a contact, link, USSD or payment entity is present.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "sim.fraud",
+      "op": ">=",
+      "value": 0.4
+     },
+     {
+      "fact": "sim.margin",
+      "op": ">=",
+      "value": 0.15
+     },
+     {
+      "any": [
+       {
+        "fact": "ent.phone_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.url_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.ussd_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.paybill_count",
+        "op": ">=",
+        "value": 1
+       },
+       {
+        "fact": "ent.till_count",
+        "op": ">=",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Match to known fraud template"
+   },
+   "explanation": "The wording closely follows a documented fraud template."
+  },
+  {
+   "id": "R41",
+   "name": "Payment demand tied to a suspicious link",
+   "category": "Fraudulent links",
+   "group": "LINK",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.6,
+   "description": "The message demands a payment and points to a shortened or otherwise suspicious link.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.payment_demand"
+     },
+     {
+      "fact": "ent.url_suspicious",
+      "op": ">=",
+      "value": 1
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Payment lure with suspicious link"
+   },
+   "explanation": "Asking for a payment and routing the reader through a disguised link is typical of delivery, parcel and prize scams."
+  },
+  {
+   "id": "R42",
+   "name": "Verification request with an unofficial callback number",
+   "category": "Fake customer-care numbers",
+   "group": "CARE",
+   "priority": 50,
+   "enabled": true,
+   "cf": 0.4,
+   "description": "The reader is asked to verify or update account details and to call an unofficial number.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "lex.verify",
+      "op": ">=",
+      "value": 0.6
+     },
+     {
+      "fact": "signal.callback_request"
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "suspicious",
+    "technique": "Verification by phone with unofficial number"
+   },
+   "explanation": "Account verification is not done by calling a number given in an unsolicited SMS."
+  },
+  {
+   "id": "L01",
+   "name": "Complete confirmation from official sender",
+   "category": "Legitimacy evidence",
+   "group": "LEG",
+   "priority": 50,
+   "enabled": true,
+   "cf": -0.85,
+   "description": "A complete M-Pesa confirmation structure from an official sender with no credential request or reversal demand.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "struct.confirm_complete"
+     },
+     {
+      "fact": "sender.official"
+     },
+     {
+      "not": {
+       "fact": "signal.credential_request"
+      }
+     },
+     {
+      "not": {
+       "fact": "signal.mistaken_transfer_claim"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "legitimate",
+    "technique": "Consistent genuine template"
+   },
+   "explanation": "A valid transaction code, amounts, balance and date all follow the genuine confirmation structure and the sender ID is official. Sender IDs can be spoofed, so this lowers risk but does not prove authenticity."
+  },
+  {
+   "id": "L02",
+   "name": "Complete confirmation with no sender supplied",
+   "category": "Legitimacy evidence",
+   "group": "LEG",
+   "priority": 50,
+   "enabled": true,
+   "cf": -0.5,
+   "description": "A complete confirmation structure with no red flags when the sender was not provided.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "struct.confirm_complete"
+     },
+     {
+      "fact": "sender.unknown"
+     },
+     {
+      "not": {
+       "fact": "signal.credential_request"
+      }
+     },
+     {
+      "not": {
+       "fact": "signal.callback_request"
+      }
+     },
+     {
+      "fact": "lex.reversal_request",
+      "op": "<",
+      "value": 0.5
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "legitimate",
+    "technique": "Consistent genuine template"
+   },
+   "explanation": "The structure matches a genuine confirmation but the sender could not be checked, so the evidence is weaker."
+  },
+  {
+   "id": "L03",
+   "name": "Anti-fraud security advice",
+   "category": "Legitimacy evidence",
+   "group": "LEG",
+   "priority": 50,
+   "enabled": true,
+   "cf": -0.5,
+   "description": "The message warns the reader not to share their PIN and contains no suspicious contact or link.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "signal.security_advice"
+     },
+     {
+      "not": {
+       "fact": "signal.credential_request"
+      }
+     },
+     {
+      "fact": "ent.url_suspicious",
+      "op": "==",
+      "value": 0
+     },
+     {
+      "fact": "ent.phone_callback_count",
+      "op": "==",
+      "value": 0
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "legitimate",
+    "technique": "Consumer safety advice"
+   },
+   "explanation": "Messages that warn against sharing credentials are consistent with genuine safety notices."
+  },
+  {
+   "id": "L04",
+   "name": "Official sender with genuine content and no red flags",
+   "category": "Legitimacy evidence",
+   "group": "LEG",
+   "priority": 50,
+   "enabled": true,
+   "cf": -0.6,
+   "description": "Official sender, genuine-notice vocabulary, no pressure and no suspicious entities.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "sender.official"
+     },
+     {
+      "fact": "lex.genuine_marker",
+      "op": ">=",
+      "value": 0.5
+     },
+     {
+      "not": {
+       "fact": "signal.pressure"
+      }
+     },
+     {
+      "fact": "ent.url_suspicious",
+      "op": "==",
+      "value": 0
+     },
+     {
+      "fact": "ent.phone_callback_count",
+      "op": "==",
+      "value": 0
+     },
+     {
+      "fact": "ent.ussd_embedded_number",
+      "op": "==",
+      "value": 0
+     },
+     {
+      "not": {
+       "fact": "signal.credential_request"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "legitimate",
+    "technique": "Consistent genuine notice"
+   },
+   "explanation": "The sender and wording match typical service notices and no manipulation indicators are present."
+  },
+  {
+   "id": "L05",
+   "name": "Official sender with an official domain link only",
+   "category": "Legitimacy evidence",
+   "group": "LEG",
+   "priority": 50,
+   "enabled": true,
+   "cf": -0.4,
+   "description": "Official sender whose only link points to an official domain.",
+   "conditions": {
+    "all": [
+     {
+      "fact": "sender.official"
+     },
+     {
+      "fact": "ent.url_official",
+      "op": ">=",
+      "value": 1
+     },
+     {
+      "fact": "ent.url_suspicious",
+      "op": "==",
+      "value": 0
+     },
+     {
+      "not": {
+       "fact": "signal.credential_request"
+      }
+     }
+    ]
+   },
+   "action": {
+    "type": "score",
+    "classification": "legitimate",
+    "technique": "Official domain reference"
+   },
+   "explanation": "A link to an official domain from an official sender is consistent with a genuine notice."
+  }
+ ]
+}

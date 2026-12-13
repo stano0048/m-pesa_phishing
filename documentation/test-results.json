@@ -1,0 +1,715 @@
+{
+  "when": "2026-12-11T20:28:48.975Z",
+  "totals": {
+    "tests": 104,
+    "passed": 104,
+    "failed": 0,
+    "groups": 16
+  },
+  "groups": [
+    {
+      "name": "1. Tokenization",
+      "tests": [
+        {
+          "name": "splits words and keeps character offsets",
+          "pass": true,
+          "detail": "",
+          "ms": 12
+        },
+        {
+          "name": "handles empty input without error",
+          "pass": true,
+          "detail": "",
+          "ms": 2
+        },
+        {
+          "name": "counts sentences",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "keeps entities as single placeholder tokens",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "handles very long input safely",
+          "pass": true,
+          "detail": "",
+          "ms": 6
+        }
+      ]
+    },
+    {
+      "name": "2. Stop-word handling",
+      "tests": [
+        {
+          "name": "marks English stop-words",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "marks Kiswahili stop-words",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "content words exclude stop-words",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "negation words are not discarded as stop-words (never ask is neutralised)",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "name": "3. Stemming and normalisation",
+      "tests": [
+        {
+          "name": "Porter stems English suffixes",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "Porter conflates inflections",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "Kiswahili verb root extraction",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "case and punctuation normalised",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "leet-speak brand de-obfuscation",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "SMS abbreviation expansion keeps content words",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "name": "4. Named entity recognition",
+      "tests": [
+        {
+          "name": "extracts a valid M-Pesa transaction code",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "extracts phone numbers (07xx and +254)",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "extracts Ksh amounts",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "extracts and classifies shortened URLs",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "recognises official domain",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "extracts USSD codes",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "flags USSD call-forwarding string",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "Levenshtein distance is correct",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "look-alike domain detected",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "no false entities in plain text",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "name": "5. N-gram analysis",
+      "tests": [
+        {
+          "name": "generates bigrams",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "generates trigrams",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "returns nothing when n exceeds length",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "noisy-OR combination",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "multi-word fraud phrase matched in message",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "n-gram frequency table produced",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "name": "6. Fuzzy urgency and coercion scoring",
+      "tests": [
+        {
+          "name": "urgent message scores high urgency",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "calm message scores low urgency",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "scores bounded 0..1",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "membership degrees sum within range",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "more evidence never lowers urgency (monotonic)",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "negated urgency not counted",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "name": "7. Similarity (TF-IDF cosine)",
+      "tests": [
+        {
+          "name": "fraud-like text is closer to fraud prototypes",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "similarity within 0..1",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "name": "8. Knowledge-base structure",
+      "tests": [
+        {
+          "name": "at least 25 compound rules",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "rule IDs unique",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "every rule passes schema validation",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "scoring rules have CF in [-1,1] and non-zero",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "suspicious-class rules CF <= 0.60, high-risk CF >= 0.75",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "both fraud and legitimate evidence rules exist",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "compound rules (at least 2 conditions) are the majority",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "sample library covers 10 or more categories",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "validator rejects malformed rule",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "name": "9. Inference engine and conflict resolution",
+      "tests": [
+        {
+          "name": "forward chaining derives signals before scoring",
+          "pass": true,
+          "detail": "",
+          "ms": 3
+        },
+        {
+          "name": "each rule fires at most once (refraction)",
+          "pass": true,
+          "detail": "",
+          "ms": 7
+        },
+        {
+          "name": "conflict resolution orders by priority",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "specificity breaks priority ties",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "alternatives in one group: only strongest counts",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "disabled rules never fire",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "conflict trace is recorded",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "testRule reports per-condition results",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "condition evaluator supports all/any/not",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "name": "10. Certainty-factor calculation",
+      "tests": [
+        {
+          "name": "MYCIN same-sign combination",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "combination is order independent",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "score is capped below 100",
+          "pass": true,
+          "detail": "",
+          "ms": 11
+        },
+        {
+          "name": "no evidence gives score 0 and legitimate",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "thresholds map score to class",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "negative evidence lowers fraud score",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "weak evidence cannot reach High Risk on its own",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "name": "11. Classification (developer-authored sets)",
+      "tests": [
+        {
+          "name": "sample library: every message matches its expected class",
+          "pass": true,
+          "detail": "26/26 match",
+          "ms": 54
+        },
+        {
+          "name": "independent cases: every message matches its expected class",
+          "pass": true,
+          "detail": "28/28 match",
+          "ms": 26
+        },
+        {
+          "name": "no legitimate message in either set is classed High Risk",
+          "pass": true,
+          "detail": "",
+          "ms": 17
+        },
+        {
+          "name": "no High Risk message in either set is classed Legitimate",
+          "pass": true,
+          "detail": "",
+          "ms": 24
+        },
+        {
+          "name": "all three classes are represented in test data",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "sender context changes outcome (genuine ID vs personal number)",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "deterministic: same input gives same result",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "empty and whitespace messages are rejected with a clear error (no crash)",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "non-English (Kiswahili) fraud message is flagged",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "name": "12. Explainability",
+      "tests": [
+        {
+          "name": "confidence within bounds",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "15 security analysis questions answered",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "reasons reference real fired rules",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "recommendations never ask for PIN/OTP or to contact the sender",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "inconclusive flag set when evidence is weak or conflicting",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "explanation of a legitimate message cites no fraud technique",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "name": "13. Security and safety",
+      "tests": [
+        {
+          "name": "HTML in the message is escaped in HTML report",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "script tags escaped by ReportGenerator.esc",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "analysis never writes message text to console",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "URLs in messages are never fetched (no network in engines)",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "very long input does not hang (under 5 s)",
+          "pass": true,
+          "detail": "",
+          "ms": 6
+        },
+        {
+          "name": "history record omits full analysis internals",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "name": "14. History and knowledge-base storage",
+      "tests": [
+        {
+          "name": "history add/query/remove round trip",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "history stats count classes",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "history is capped at MAX records",
+          "pass": true,
+          "detail": "",
+          "ms": 2
+        },
+        {
+          "name": "KB store rejects duplicate rule IDs",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "KB store add, disable and delete rule",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "KB signature changes when a rule changes",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "KB validation rejects a file with no rules array",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "name": "15. 3D integration (scene state)",
+      "tests": [
+        {
+          "name": "scene state maps High Risk to red",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "scene state maps Legitimate to green",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "idle state used when no record",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "gauge angle is bounded",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "text wrapping respects width",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "text summary available for non-3D users",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        }
+      ]
+    },
+    {
+      "name": "16. Exports and packaging",
+      "tests": [
+        {
+          "name": "Markdown report contains classification",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "JSON report parses",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "HTML report is a complete document",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "CRC-32 of \"123456789\" is CBF43926",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        },
+        {
+          "name": "ZIP round trip preserves names and sizes",
+          "pass": true,
+          "detail": "",
+          "ms": 1
+        },
+        {
+          "name": "bundle text is valid JavaScript defining SMSFD_SOURCES",
+          "pass": true,
+          "detail": "",
+          "ms": 0
+        }
+      ]
+    }
+  ]
+}

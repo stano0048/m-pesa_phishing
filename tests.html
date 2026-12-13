@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Results - M-Pesa SMS Fraud Detector</title>
+<meta name="description" content="Run the automated test suite in your browser and see real pass and fail results for every module.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>(function(){try{var t=localStorage.getItem('smsfd.theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<noscript><div class="container"><p class="alert alert-danger">This application needs JavaScript.</p></div></noscript>
+<main id="main">
+  <div class="container">
+    <div class="page-head"><h1>Test Results</h1><p>The suite runs in this browser against the real engines, knowledge base and test data. Results are computed live; nothing is stored or pre-written.</p></div>
+    <div class="alert alert-info" role="note"><strong>How to read these results:</strong> the sample library and independent cases were written by the developer, so the classification tests measure agreement with those labels. They are not an estimate of real-world accuracy. Tests run on the current knowledge base, and your saved history is backed up and restored around the run.</div>
+    <div class="btn-row" style="margin-bottom:16px"><button type="button" class="btn btn-primary" id="run">Run all tests</button><button type="button" class="btn btn-secondary" id="dl" disabled>Download results (JSON)</button><label class="check" style="margin:0"><input type="checkbox" id="failonly"> Show failures only</label></div>
+    <div id="summary" class="grid g4" style="margin-bottom:16px" aria-live="polite"></div>
+    <div id="out"></div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="data/bundle.js"></script>
+<script src="core/EntityExtractor.js"></script><script src="core/Stemmer.js"></script><script src="core/NgramAnalyzer.js"></script><script src="core/FraudScorer.js"></script>
+<script src="core/NLPEngine.js"></script><script src="core/InferenceEngine.js"></script><script src="core/XAIEngine.js"></script>
+<script src="modules/AnalysisManager.js"></script><script src="modules/HistoryManager.js"></script><script src="modules/KnowledgeBaseStore.js"></script><script src="modules/ReportGenerator.js"></script><script src="modules/SourceCodeExporter.js"></script>
+<script src="aframe/components/scene-state.js"></script><script src="tests/TestSuite.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/tests.js"></script>
+</body>
+</html>

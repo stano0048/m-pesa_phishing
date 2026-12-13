@@ -1,0 +1,3450 @@
+{
+ "meta": {
+  "name": "Kenyan SMS Fraud Lexicon",
+  "version": "1.0.0",
+  "languages": [
+   "en",
+   "sw",
+   "sh"
+  ],
+  "note": "Term weights are expert-assigned heuristics in [0,1]. Reference lists of official senders, numbers, domains and USSD menus are illustrative and must be verified against official Safaricom channels."
+ },
+ "abbreviations": {
+  "pls": "please",
+  "plz": "please",
+  "pliz": "please",
+  "plse": "please",
+  "u": "you",
+  "ur": "your",
+  "yr": "your",
+  "r": "are",
+  "acc": "account",
+  "acct": "account",
+  "a/c": "account",
+  "accnt": "account",
+  "txn": "transaction",
+  "trx": "transaction",
+  "trans": "transaction",
+  "tnx": "thanks",
+  "thx": "thanks",
+  "msg": "message",
+  "cust": "customer",
+  "custmer": "customer",
+  "amt": "amount",
+  "bal": "balance",
+  "nbr": "number",
+  "no": "no",
+  "tel": "telephone",
+  "tkts": "tickets",
+  "imm": "immediately",
+  "immed": "immediately",
+  "immediatly": "immediately",
+  "immediatley": "immediately",
+  "asap": "as soon as possible",
+  "min": "minutes",
+  "hrs": "hours",
+  "hr": "hour",
+  "sms": "sms",
+  "ksh": "ksh",
+  "kshs": "ksh",
+  "info": "information",
+  "reg": "registration",
+  "verifcation": "verification",
+  "verfication": "verification",
+  "verifiy": "verify",
+  "verfy": "verify",
+  "suspnded": "suspended",
+  "blokd": "blocked",
+  "blcked": "blocked",
+  "deactivted": "deactivated",
+  "congrats": "congratulations",
+  "congs": "congratulations",
+  "cc": "customer care"
+ },
+ "swahiliNormalization": {
+  "tafadhli": "tafadhali",
+  "tafadali": "tafadhali",
+  "tafadhari": "tafadhali",
+  "tafadahali": "tafadhali",
+  "kimakosa": "kimakosa",
+  "kwamakosa": "kwa makosa",
+  "kimakossa": "kimakosa",
+  "kimakoza": "kimakosa",
+  "sasahivi": "sasa hivi",
+  "sasahii": "sasa hii",
+  "marahmoja": "mara moja",
+  "maramoja": "mara moja",
+  "akaunt": "akaunti",
+  "akaunty": "akaunti",
+  "akount": "akaunti",
+  "namba": "namba",
+  "nambari": "namba",
+  "numba": "namba",
+  "mteja": "mteja",
+  "wateja": "mteja",
+  "zawadi": "zawadi",
+  "zawadii": "zawadi",
+  "umeshinda": "umeshinda",
+  "umeshindaa": "umeshinda",
+  "shinda": "shinda",
+  "pesaa": "pesa",
+  "pesaz": "pesa",
+  "simuu": "simu",
+  "hakikisha": "hakikisha"
+ },
+ "shengNormalization": {
+  "dough": "doh",
+  "dohh": "doh",
+  "ganjii": "ganji",
+  "chapa": "chapaa",
+  "mulla": "mulla",
+  "fastafasta": "fasta fasta",
+  "fasta": "fasta",
+  "fastaa": "fasta",
+  "sahii": "sasa hii",
+  "saa": "sasa",
+  "msee": "msee",
+  "mse": "msee",
+  "bro": "bro",
+  "bana": "bana",
+  "buda": "buda",
+  "nimetuma": "nimetuma",
+  "niaje": "niaje",
+  "sasaa": "sasa",
+  "poa": "poa",
+  "ndio": "ndio"
+ },
+ "stopwords": {
+  "en": [
+   "a",
+   "an",
+   "the",
+   "is",
+   "are",
+   "was",
+   "were",
+   "be",
+   "been",
+   "being",
+   "am",
+   "i",
+   "me",
+   "my",
+   "we",
+   "our",
+   "us",
+   "to",
+   "of",
+   "in",
+   "on",
+   "at",
+   "for",
+   "with",
+   "by",
+   "from",
+   "as",
+   "and",
+   "or",
+   "but",
+   "if",
+   "then",
+   "so",
+   "that",
+   "this",
+   "these",
+   "those",
+   "it",
+   "its",
+   "will",
+   "would",
+   "can",
+   "could",
+   "shall",
+   "should",
+   "may",
+   "might",
+   "has",
+   "have",
+   "had",
+   "do",
+   "does",
+   "did",
+   "there",
+   "here",
+   "just",
+   "also",
+   "than",
+   "too",
+   "very",
+   "up",
+   "out",
+   "into",
+   "about",
+   "which",
+   "who",
+   "what",
+   "when",
+   "where",
+   "how",
+   "all",
+   "any",
+   "some",
+   "he",
+   "she",
+   "they",
+   "them",
+   "his",
+   "her",
+   "their"
+  ],
+  "sw": [
+   "na",
+   "ya",
+   "wa",
+   "kwa",
+   "ni",
+   "la",
+   "za",
+   "ku",
+   "katika",
+   "kama",
+   "au",
+   "pia",
+   "huu",
+   "hii",
+   "hiyo",
+   "huo",
+   "hizo",
+   "kuwa",
+   "hapa",
+   "pale",
+   "lakini",
+   "ili",
+   "tu",
+   "bado",
+   "cha",
+   "vya",
+   "kwamba",
+   "yake",
+   "wake",
+   "ina",
+   "ana",
+   "yangu",
+   "wangu",
+   "yetu",
+   "wetu",
+   "hio",
+   "hao",
+   "huyo",
+   "yule",
+   "sisi",
+   "wewe",
+   "yeye",
+   "wao",
+   "mimi",
+   "nimekuwa",
+   "iko",
+   "ako",
+   "wapi",
+   "gani",
+   "nini"
+  ]
+ },
+ "negations": [
+  "not",
+  "never",
+  "none",
+  "nothing",
+  "neither",
+  "nor",
+  "without",
+  "cannot",
+  "cant",
+  "dont",
+  "wont",
+  "doesnt",
+  "didnt",
+  "isnt",
+  "arent",
+  "wasnt",
+  "hasnt",
+  "havent",
+  "hapana",
+  "hakuna",
+  "sio",
+  "siyo",
+  "bila",
+  "kamwe",
+  "hatutawahi",
+  "hatuombi",
+  "hatukuombi",
+  "hatutaomba",
+  "hatutakuuliza",
+  "usishiriki",
+  "usitoe",
+  "usitume"
+ ],
+ "preserveWords": [
+  "your",
+  "you",
+  "yako",
+  "yangu",
+  "wako",
+  "now",
+  "sasa",
+  "not",
+  "no",
+  "never",
+  "without",
+  "mpesa",
+  "pin",
+  "otp"
+ ],
+ "negatableCategories": [
+  "pin",
+  "otp",
+  "confidential",
+  "credential_verb",
+  "payment_request",
+  "fee",
+  "link_action",
+  "reversal_request",
+  "callback",
+  "verify"
+ ],
+ "swahiliVerbs": [
+  "tuma",
+  "rudisha",
+  "thibitisha",
+  "toa",
+  "weka",
+  "piga",
+  "funga",
+  "zuia",
+  "shinda",
+  "kosea",
+  "ingiza",
+  "bonyeza",
+  "bofya",
+  "subiri",
+  "lipa",
+  "pata",
+  "ongeza",
+  "sasisha",
+  "wasiliana",
+  "pigia",
+  "nipigia",
+  "kamilisha",
+  "hamisha",
+  "fungua",
+  "kataa",
+  "kubali",
+  "andika",
+  "jibu",
+  "ambia",
+  "waambia",
+  "omba",
+  "uliza",
+  "shiriki",
+  "chukua",
+  "peleka",
+  "lipia",
+  "kopa",
+  "kopesha",
+  "chagua",
+  "dai",
+  "tumia",
+  "ona",
+  "angalia",
+  "hakikisha",
+  "simamisha",
+  "fungia",
+  "potea",
+  "poteza",
+  "karibu",
+  "shukuru",
+  "penda",
+  "taka",
+  "ambatana",
+  "jaza",
+  "fanya",
+  "tuliza",
+  "kamata",
+  "shtaki",
+  "anza",
+  "maliza",
+  "washa",
+  "zima",
+  "sajili",
+  "badilisha",
+  "badili",
+  "nunua",
+  "uza",
+  "acha",
+  "kuja",
+  "enda",
+  "soma",
+  "sikia",
+  "elewa"
+ ],
+ "swahiliPrefixPattern": "^(ha|si)?(ni|u|a|tu|m|wa|i|li|ya|ki|vi|zi|ku|pa)?(na|me|li|ta|ka|ki|hu|sha|ja|nge|ngali|taka|ku)?(ni|ku|m|tu|wa|mw|i|li|ya|ki|vi|zi|u|pa)?$",
+ "swahiliEndings": [
+  "ishia",
+  "iwa",
+  "ewa",
+  "ika",
+  "eka",
+  "isha",
+  "esha",
+  "iana",
+  "ana",
+  "wa",
+  "ia",
+  "ie",
+  "ea",
+  "ee",
+  "a",
+  "e",
+  "i"
+ ],
+ "officialSenderIds": [
+  "MPESA",
+  "SAFARICOM"
+ ],
+ "officialShortcodes": [
+  "100",
+  "200",
+  "234",
+  "333"
+ ],
+ "officialPhones": [
+  "100",
+  "200",
+  "234",
+  "333",
+  "0722000000",
+  "254722000000"
+ ],
+ "officialDomains": [
+  "safaricom.co.ke"
+ ],
+ "knownUssd": [
+  "*334#",
+  "*234#",
+  "*544#",
+  "*100#",
+  "*144#"
+ ],
+ "referencePaybills": {
+  "247247": "Equity Bank",
+  "400200": "Co-operative Bank",
+  "522522": "KCB",
+  "888880": "KPLC Prepaid",
+  "888888": "KPLC Postpaid"
+ },
+ "urlShorteners": [
+  "bit.ly",
+  "tinyurl.com",
+  "goo.gl",
+  "is.gd",
+  "cutt.ly",
+  "rb.gy",
+  "shorturl.at",
+  "ow.ly",
+  "tiny.cc",
+  "buff.ly",
+  "rebrand.ly",
+  "t.ly",
+  "s.id",
+  "v.gd"
+ ],
+ "suspiciousTlds": [
+  "xyz",
+  "top",
+  "club",
+  "online",
+  "site",
+  "link",
+  "tk",
+  "ml",
+  "ga",
+  "cf",
+  "gq",
+  "icu",
+  "click",
+  "live",
+  "support",
+  "help",
+  "work",
+  "cc",
+  "buzz",
+  "monster",
+  "info",
+  "biz",
+  "ru",
+  "cn",
+  "shop"
+ ],
+ "urlBrandKeywords": [
+  "mpesa",
+  "safaricom",
+  "fuliza",
+  "mshwari",
+  "okoa"
+ ],
+ "brandTargets": {
+  "safaricom": "brand_safaricom",
+  "mpesa": "brand_mpesa",
+  "fuliza": "brand_fuliza"
+ },
+ "categories": {
+  "urgency": [
+   [
+    "immediately",
+    0.75,
+    "en"
+   ],
+   [
+    "immediate",
+    0.6,
+    "en"
+   ],
+   [
+    "urgent",
+    0.75,
+    "en"
+   ],
+   [
+    "urgently",
+    0.75,
+    "en"
+   ],
+   [
+    "as soon as possible",
+    0.65,
+    "en"
+   ],
+   [
+    "right now",
+    0.6,
+    "en"
+   ],
+   [
+    "now",
+    0.3,
+    "en"
+   ],
+   [
+    "quickly",
+    0.5,
+    "en"
+   ],
+   [
+    "hurry",
+    0.6,
+    "en"
+   ],
+   [
+    "without delay",
+    0.7,
+    "en"
+   ],
+   [
+    "do not delay",
+    0.65,
+    "en"
+   ],
+   [
+    "within 24 hours",
+    0.75,
+    "en"
+   ],
+   [
+    "within 48 hours",
+    0.6,
+    "en"
+   ],
+   [
+    "within 1 hour",
+    0.8,
+    "en"
+   ],
+   [
+    "within 30 minutes",
+    0.85,
+    "en"
+   ],
+   [
+    "before midnight",
+    0.7,
+    "en"
+   ],
+   [
+    "last chance",
+    0.7,
+    "en"
+   ],
+   [
+    "final notice",
+    0.75,
+    "en"
+   ],
+   [
+    "final warning",
+    0.8,
+    "en"
+   ],
+   [
+    "act now",
+    0.75,
+    "en"
+   ],
+   [
+    "expires today",
+    0.75,
+    "en"
+   ],
+   [
+    "time sensitive",
+    0.6,
+    "en"
+   ],
+   [
+    "limited time",
+    0.55,
+    "en"
+   ],
+   [
+    "today only",
+    0.55,
+    "en"
+   ],
+   [
+    "haraka",
+    0.6,
+    "sw"
+   ],
+   [
+    "kwa haraka",
+    0.7,
+    "sw"
+   ],
+   [
+    "haraka haraka",
+    0.7,
+    "sw"
+   ],
+   [
+    "mara moja",
+    0.75,
+    "sw"
+   ],
+   [
+    "upesi",
+    0.6,
+    "sw"
+   ],
+   [
+    "sasa hivi",
+    0.7,
+    "sw"
+   ],
+   [
+    "sasa hii",
+    0.7,
+    "sh"
+   ],
+   [
+    "leo hii",
+    0.5,
+    "sw"
+   ],
+   [
+    "ndani ya masaa 24",
+    0.75,
+    "sw"
+   ],
+   [
+    "ndani ya saa 24",
+    0.75,
+    "sw"
+   ],
+   [
+    "kabla ya usiku wa manane",
+    0.6,
+    "sw"
+   ],
+   [
+    "fasta",
+    0.6,
+    "sh"
+   ],
+   [
+    "fasta fasta",
+    0.7,
+    "sh"
+   ]
+  ],
+  "immediate_action": [
+   [
+    "call now",
+    0.75,
+    "en"
+   ],
+   [
+    "call immediately",
+    0.8,
+    "en"
+   ],
+   [
+    "dial now",
+    0.75,
+    "en"
+   ],
+   [
+    "reply now",
+    0.75,
+    "en"
+   ],
+   [
+    "reply immediately",
+    0.8,
+    "en"
+   ],
+   [
+    "click now",
+    0.75,
+    "en"
+   ],
+   [
+    "send now",
+    0.7,
+    "en"
+   ],
+   [
+    "respond immediately",
+    0.8,
+    "en"
+   ],
+   [
+    "contact us immediately",
+    0.8,
+    "en"
+   ],
+   [
+    "call us now",
+    0.8,
+    "en"
+   ],
+   [
+    "piga simu sasa",
+    0.75,
+    "sw"
+   ],
+   [
+    "piga sasa",
+    0.7,
+    "sw"
+   ],
+   [
+    "tuma sasa",
+    0.7,
+    "sw"
+   ],
+   [
+    "jibu sasa",
+    0.7,
+    "sw"
+   ],
+   [
+    "bonyeza sasa",
+    0.7,
+    "sw"
+   ],
+   [
+    "nipigie sasa",
+    0.75,
+    "sw"
+   ],
+   [
+    "tuma fasta",
+    0.7,
+    "sh"
+   ]
+  ],
+  "threat": [
+   [
+    "will be blocked",
+    0.8,
+    "en"
+   ],
+   [
+    "will be suspended",
+    0.8,
+    "en"
+   ],
+   [
+    "will be deactivated",
+    0.8,
+    "en"
+   ],
+   [
+    "will be closed",
+    0.75,
+    "en"
+   ],
+   [
+    "will be terminated",
+    0.8,
+    "en"
+   ],
+   [
+    "will be barred",
+    0.75,
+    "en"
+   ],
+   [
+    "will be locked",
+    0.75,
+    "en"
+   ],
+   [
+    "legal action",
+    0.85,
+    "en"
+   ],
+   [
+    "arrested",
+    0.8,
+    "en"
+   ],
+   [
+    "police",
+    0.45,
+    "en"
+   ],
+   [
+    "penalty",
+    0.5,
+    "en"
+   ],
+   [
+    "will lose",
+    0.7,
+    "en"
+   ],
+   [
+    "be reported",
+    0.5,
+    "en"
+   ],
+   [
+    "criminal",
+    0.6,
+    "en"
+   ],
+   [
+    "prosecuted",
+    0.85,
+    "en"
+   ],
+   [
+    "fraud investigation",
+    0.7,
+    "en"
+   ],
+   [
+    "blocked",
+    0.45,
+    "en"
+   ],
+   [
+    "itafungwa",
+    0.8,
+    "sw"
+   ],
+   [
+    "utafungiwa",
+    0.8,
+    "sw"
+   ],
+   [
+    "itazuiwa",
+    0.8,
+    "sw"
+   ],
+   [
+    "utashtakiwa",
+    0.85,
+    "sw"
+   ],
+   [
+    "utakamatwa",
+    0.85,
+    "sw"
+   ],
+   [
+    "polisi",
+    0.45,
+    "sw"
+   ],
+   [
+    "kesi",
+    0.5,
+    "sw"
+   ],
+   [
+    "faini",
+    0.5,
+    "sw"
+   ],
+   [
+    "akaunti yako itafungwa",
+    0.9,
+    "sw"
+   ],
+   [
+    "laini yako itafungwa",
+    0.85,
+    "sw"
+   ],
+   [
+    "imezuiwa",
+    0.7,
+    "sw"
+   ],
+   [
+    "kufungwa",
+    0.6,
+    "sw"
+   ]
+  ],
+  "suspension": [
+   [
+    "account blocked",
+    0.8,
+    "en"
+   ],
+   [
+    "account suspended",
+    0.8,
+    "en"
+   ],
+   [
+    "account deactivated",
+    0.8,
+    "en"
+   ],
+   [
+    "account locked",
+    0.8,
+    "en"
+   ],
+   [
+    "account frozen",
+    0.8,
+    "en"
+   ],
+   [
+    "account on hold",
+    0.65,
+    "en"
+   ],
+   [
+    "account suspension",
+    0.75,
+    "en"
+   ],
+   [
+    "account will be closed",
+    0.8,
+    "en"
+   ],
+   [
+    "sim blocked",
+    0.8,
+    "en"
+   ],
+   [
+    "line blocked",
+    0.8,
+    "en"
+   ],
+   [
+    "line suspended",
+    0.8,
+    "en"
+   ],
+   [
+    "blocked",
+    0.5,
+    "en"
+   ],
+   [
+    "suspended",
+    0.5,
+    "en"
+   ],
+   [
+    "deactivated",
+    0.5,
+    "en"
+   ],
+   [
+    "barred",
+    0.5,
+    "en"
+   ],
+   [
+    "suspension",
+    0.55,
+    "en"
+   ],
+   [
+    "restricted",
+    0.4,
+    "en"
+   ],
+   [
+    "akaunti imezuiwa",
+    0.8,
+    "sw"
+   ],
+   [
+    "akaunti imefungwa",
+    0.8,
+    "sw"
+   ],
+   [
+    "akaunti yako imefungwa",
+    0.85,
+    "sw"
+   ],
+   [
+    "laini imefungwa",
+    0.8,
+    "sw"
+   ],
+   [
+    "imesimamishwa",
+    0.6,
+    "sw"
+   ],
+   [
+    "akaunti yako imezuiwa",
+    0.85,
+    "sw"
+   ]
+  ],
+  "loss": [
+   [
+    "lose your money",
+    0.8,
+    "en"
+   ],
+   [
+    "lose money",
+    0.7,
+    "en"
+   ],
+   [
+    "funds will be lost",
+    0.8,
+    "en"
+   ],
+   [
+    "money will be lost",
+    0.8,
+    "en"
+   ],
+   [
+    "lose access",
+    0.6,
+    "en"
+   ],
+   [
+    "lose your account",
+    0.75,
+    "en"
+   ],
+   [
+    "forfeit",
+    0.7,
+    "en"
+   ],
+   [
+    "forfeited",
+    0.7,
+    "en"
+   ],
+   [
+    "lose all",
+    0.6,
+    "en"
+   ],
+   [
+    "pesa zako zitapotea",
+    0.85,
+    "sw"
+   ],
+   [
+    "utapoteza pesa",
+    0.85,
+    "sw"
+   ],
+   [
+    "kupoteza pesa",
+    0.75,
+    "sw"
+   ],
+   [
+    "utapoteza",
+    0.6,
+    "sw"
+   ]
+  ],
+  "confidential": [
+   [
+    "id number",
+    0.6,
+    "en"
+   ],
+   [
+    "national id",
+    0.5,
+    "en"
+   ],
+   [
+    "password",
+    0.7,
+    "en"
+   ],
+   [
+    "passcode",
+    0.7,
+    "en"
+   ],
+   [
+    "secret code",
+    0.8,
+    "en"
+   ],
+   [
+    "secret number",
+    0.8,
+    "en"
+   ],
+   [
+    "verification code",
+    0.75,
+    "en"
+   ],
+   [
+    "security code",
+    0.7,
+    "en"
+   ],
+   [
+    "card number",
+    0.7,
+    "en"
+   ],
+   [
+    "cvv",
+    0.8,
+    "en"
+   ],
+   [
+    "account details",
+    0.5,
+    "en"
+   ],
+   [
+    "bank details",
+    0.5,
+    "en"
+   ],
+   [
+    "personal details",
+    0.45,
+    "en"
+   ],
+   [
+    "login details",
+    0.65,
+    "en"
+   ],
+   [
+    "nambari ya siri",
+    0.85,
+    "sw"
+   ],
+   [
+    "namba ya siri",
+    0.85,
+    "sw"
+   ],
+   [
+    "nenosiri",
+    0.7,
+    "sw"
+   ],
+   [
+    "namba ya kitambulisho",
+    0.6,
+    "sw"
+   ],
+   [
+    "kitambulisho",
+    0.45,
+    "sw"
+   ],
+   [
+    "siri",
+    0.4,
+    "sw"
+   ]
+  ],
+  "pin": [
+   [
+    "pin",
+    0.6,
+    "en"
+   ],
+   [
+    "mpesa pin",
+    0.85,
+    "en"
+   ],
+   [
+    "your pin",
+    0.8,
+    "en"
+   ],
+   [
+    "pin number",
+    0.8,
+    "en"
+   ],
+   [
+    "pin code",
+    0.8,
+    "en"
+   ],
+   [
+    "secret pin",
+    0.85,
+    "en"
+   ],
+   [
+    "new pin",
+    0.5,
+    "en"
+   ],
+   [
+    "reset pin",
+    0.5,
+    "en"
+   ],
+   [
+    "change pin",
+    0.4,
+    "en"
+   ],
+   [
+    "pin yako",
+    0.85,
+    "sw"
+   ],
+   [
+    "namba ya pin",
+    0.85,
+    "sw"
+   ],
+   [
+    "nambari ya pin",
+    0.85,
+    "sw"
+   ],
+   [
+    "verify your pin",
+    0.9,
+    "en"
+   ],
+   [
+    "confirm your pin",
+    0.9,
+    "en"
+   ],
+   [
+    "enter your pin",
+    0.85,
+    "en"
+   ]
+  ],
+  "otp": [
+   [
+    "otp",
+    0.8,
+    "en"
+   ],
+   [
+    "one time password",
+    0.85,
+    "en"
+   ],
+   [
+    "one time pin",
+    0.85,
+    "en"
+   ],
+   [
+    "verification code",
+    0.75,
+    "en"
+   ],
+   [
+    "confirmation code",
+    0.65,
+    "en"
+   ],
+   [
+    "code you received",
+    0.7,
+    "en"
+   ],
+   [
+    "code sent to your phone",
+    0.75,
+    "en"
+   ],
+   [
+    "6 digit code",
+    0.7,
+    "en"
+   ],
+   [
+    "4 digit code",
+    0.65,
+    "en"
+   ],
+   [
+    "reply with the code",
+    0.7,
+    "en"
+   ],
+   [
+    "kodi ya uthibitisho",
+    0.8,
+    "sw"
+   ],
+   [
+    "namba ya uthibitisho",
+    0.75,
+    "sw"
+   ],
+   [
+    "msimbo",
+    0.5,
+    "sw"
+   ],
+   [
+    "kodi",
+    0.5,
+    "sw"
+   ]
+  ],
+  "credential_verb": [
+   [
+    "verify",
+    0.5,
+    "en"
+   ],
+   [
+    "confirm",
+    0.35,
+    "en"
+   ],
+   [
+    "update",
+    0.4,
+    "en"
+   ],
+   [
+    "share",
+    0.55,
+    "en"
+   ],
+   [
+    "provide",
+    0.5,
+    "en"
+   ],
+   [
+    "send",
+    0.35,
+    "en"
+   ],
+   [
+    "give",
+    0.4,
+    "en"
+   ],
+   [
+    "enter",
+    0.45,
+    "en"
+   ],
+   [
+    "submit",
+    0.5,
+    "en"
+   ],
+   [
+    "reply",
+    0.35,
+    "en"
+   ],
+   [
+    "reply with",
+    0.6,
+    "en"
+   ],
+   [
+    "send us",
+    0.5,
+    "en"
+   ],
+   [
+    "tell us",
+    0.45,
+    "en"
+   ],
+   [
+    "tuma",
+    0.35,
+    "sw"
+   ],
+   [
+    "thibitisha",
+    0.55,
+    "sw"
+   ],
+   [
+    "weka",
+    0.35,
+    "sw"
+   ],
+   [
+    "ingiza",
+    0.5,
+    "sw"
+   ],
+   [
+    "nipe",
+    0.5,
+    "sw"
+   ],
+   [
+    "tupe",
+    0.5,
+    "sw"
+   ],
+   [
+    "tupatie",
+    0.5,
+    "sw"
+   ],
+   [
+    "shiriki",
+    0.4,
+    "sw"
+   ],
+   [
+    "send your",
+    0.55,
+    "en"
+   ],
+   [
+    "give your",
+    0.55,
+    "en"
+   ],
+   [
+    "provide your",
+    0.6,
+    "en"
+   ],
+   [
+    "enter your",
+    0.55,
+    "en"
+   ],
+   [
+    "reply with your",
+    0.7,
+    "en"
+   ],
+   [
+    "tell us your",
+    0.6,
+    "en"
+   ],
+   [
+    "share your",
+    0.6,
+    "en"
+   ],
+   [
+    "tuma pin",
+    0.6,
+    "sw"
+   ],
+   [
+    "tupe pin",
+    0.7,
+    "sw"
+   ]
+  ],
+  "reversal_request": [
+   [
+    "reverse the transaction",
+    0.85,
+    "en"
+   ],
+   [
+    "reverse transaction",
+    0.8,
+    "en"
+   ],
+   [
+    "reverse the money",
+    0.85,
+    "en"
+   ],
+   [
+    "reverse the payment",
+    0.85,
+    "en"
+   ],
+   [
+    "reverse it",
+    0.75,
+    "en"
+   ],
+   [
+    "please reverse",
+    0.85,
+    "en"
+   ],
+   [
+    "kindly reverse",
+    0.85,
+    "en"
+   ],
+   [
+    "reverse immediately",
+    0.9,
+    "en"
+   ],
+   [
+    "reverse now",
+    0.85,
+    "en"
+   ],
+   [
+    "reverse",
+    0.55,
+    "en"
+   ],
+   [
+    "reversal",
+    0.5,
+    "en"
+   ],
+   [
+    "return the money",
+    0.85,
+    "en"
+   ],
+   [
+    "return my money",
+    0.85,
+    "en"
+   ],
+   [
+    "return the funds",
+    0.85,
+    "en"
+   ],
+   [
+    "send back",
+    0.8,
+    "en"
+   ],
+   [
+    "send it back",
+    0.8,
+    "en"
+   ],
+   [
+    "send the money back",
+    0.85,
+    "en"
+   ],
+   [
+    "refund me",
+    0.8,
+    "en"
+   ],
+   [
+    "refund the money",
+    0.8,
+    "en"
+   ],
+   [
+    "give back",
+    0.7,
+    "en"
+   ],
+   [
+    "rudisha pesa",
+    0.85,
+    "sw"
+   ],
+   [
+    "nirudishie",
+    0.85,
+    "sw"
+   ],
+   [
+    "nirudishie pesa",
+    0.9,
+    "sw"
+   ],
+   [
+    "rudisha",
+    0.65,
+    "sw"
+   ],
+   [
+    "unirudishie",
+    0.85,
+    "sw"
+   ],
+   [
+    "irudishe",
+    0.75,
+    "sw"
+   ],
+   [
+    "naomba urudishe",
+    0.85,
+    "sw"
+   ],
+   [
+    "nirudishie hio pesa",
+    0.9,
+    "sw"
+   ],
+   [
+    "naomba unirudishie",
+    0.9,
+    "sw"
+   ],
+   [
+    "reverse hiyo pesa",
+    0.85,
+    "sw"
+   ],
+   [
+    "tafadhali reverse",
+    0.85,
+    "sw"
+   ],
+   [
+    "reverse hio",
+    0.8,
+    "sw"
+   ],
+   [
+    "tuma back",
+    0.8,
+    "sh"
+   ],
+   [
+    "nitumie back",
+    0.85,
+    "sh"
+   ],
+   [
+    "rudisha doh",
+    0.85,
+    "sh"
+   ],
+   [
+    "rudisha ganji",
+    0.85,
+    "sh"
+   ]
+  ],
+  "reversal_notice": [
+   [
+    "has been reversed",
+    0.5,
+    "en"
+   ],
+   [
+    "transaction reversal",
+    0.5,
+    "en"
+   ],
+   [
+    "reversal of transaction",
+    0.5,
+    "en"
+   ],
+   [
+    "imerudishwa",
+    0.5,
+    "sw"
+   ]
+  ],
+  "mistaken": [
+   [
+    "by mistake",
+    0.85,
+    "en"
+   ],
+   [
+    "in error",
+    0.6,
+    "en"
+   ],
+   [
+    "wrongly",
+    0.75,
+    "en"
+   ],
+   [
+    "wrong number",
+    0.7,
+    "en"
+   ],
+   [
+    "sent to the wrong",
+    0.8,
+    "en"
+   ],
+   [
+    "mistakenly",
+    0.85,
+    "en"
+   ],
+   [
+    "accidentally",
+    0.75,
+    "en"
+   ],
+   [
+    "sent in error",
+    0.85,
+    "en"
+   ],
+   [
+    "wrongly sent",
+    0.85,
+    "en"
+   ],
+   [
+    "erroneously",
+    0.8,
+    "en"
+   ],
+   [
+    "incorrectly",
+    0.6,
+    "en"
+   ],
+   [
+    "kimakosa",
+    0.85,
+    "sw"
+   ],
+   [
+    "kwa makosa",
+    0.85,
+    "sw"
+   ],
+   [
+    "nimekosea",
+    0.8,
+    "sw"
+   ],
+   [
+    "nimetuma vibaya",
+    0.8,
+    "sw"
+   ],
+   [
+    "nimetumiwa kimakosa",
+    0.85,
+    "sw"
+   ],
+   [
+    "nilituma kimakosa",
+    0.9,
+    "sw"
+   ],
+   [
+    "nimekutumia kimakosa",
+    0.9,
+    "sw"
+   ],
+   [
+    "kwa bahati mbaya",
+    0.7,
+    "sw"
+   ],
+   [
+    "kimbaya",
+    0.5,
+    "sh"
+   ]
+  ],
+  "fuliza": [
+   [
+    "fuliza",
+    0.75,
+    "en"
+   ],
+   [
+    "fuliza limit",
+    0.85,
+    "en"
+   ],
+   [
+    "fuliza mpesa",
+    0.8,
+    "en"
+   ],
+   [
+    "fuliza overdraft",
+    0.8,
+    "en"
+   ]
+  ],
+  "upgrade": [
+   [
+    "limit upgrade",
+    0.8,
+    "en"
+   ],
+   [
+    "upgrade your limit",
+    0.85,
+    "en"
+   ],
+   [
+    "increase your limit",
+    0.85,
+    "en"
+   ],
+   [
+    "increase limit",
+    0.8,
+    "en"
+   ],
+   [
+    "limit increase",
+    0.8,
+    "en"
+   ],
+   [
+    "raise your limit",
+    0.8,
+    "en"
+   ],
+   [
+    "upgrade",
+    0.45,
+    "en"
+   ],
+   [
+    "upgraded",
+    0.4,
+    "en"
+   ],
+   [
+    "you have been selected",
+    0.7,
+    "en"
+   ],
+   [
+    "qualify",
+    0.5,
+    "en"
+   ],
+   [
+    "qualified",
+    0.6,
+    "en"
+   ],
+   [
+    "eligible",
+    0.55,
+    "en"
+   ],
+   [
+    "pre approved",
+    0.7,
+    "en"
+   ],
+   [
+    "limit imeongezwa",
+    0.6,
+    "sw"
+   ],
+   [
+    "ongeza limit",
+    0.85,
+    "sw"
+   ],
+   [
+    "kuongeza limit",
+    0.85,
+    "sw"
+   ],
+   [
+    "kuongezewa limit",
+    0.85,
+    "sw"
+   ],
+   [
+    "umechaguliwa",
+    0.6,
+    "sw"
+   ],
+   [
+    "fuliza limit upgrade",
+    0.9,
+    "en"
+   ]
+  ],
+  "customer_care": [
+   [
+    "customer care",
+    0.65,
+    "en"
+   ],
+   [
+    "customer service",
+    0.6,
+    "en"
+   ],
+   [
+    "customer support",
+    0.6,
+    "en"
+   ],
+   [
+    "care agent",
+    0.6,
+    "en"
+   ],
+   [
+    "safaricom care",
+    0.7,
+    "en"
+   ],
+   [
+    "mpesa care",
+    0.7,
+    "en"
+   ],
+   [
+    "call center",
+    0.5,
+    "en"
+   ],
+   [
+    "help desk",
+    0.5,
+    "en"
+   ],
+   [
+    "support team",
+    0.5,
+    "en"
+   ],
+   [
+    "technical team",
+    0.5,
+    "en"
+   ],
+   [
+    "verification team",
+    0.6,
+    "en"
+   ],
+   [
+    "security team",
+    0.6,
+    "en"
+   ],
+   [
+    "fraud department",
+    0.6,
+    "en"
+   ],
+   [
+    "mpesa support",
+    0.65,
+    "en"
+   ],
+   [
+    "safaricom support",
+    0.65,
+    "en"
+   ],
+   [
+    "mpesa agent",
+    0.35,
+    "en"
+   ],
+   [
+    "huduma kwa wateja",
+    0.65,
+    "sw"
+   ]
+  ],
+  "callback": [
+   [
+    "call",
+    0.45,
+    "en"
+   ],
+   [
+    "call us",
+    0.6,
+    "en"
+   ],
+   [
+    "call me",
+    0.55,
+    "en"
+   ],
+   [
+    "call back",
+    0.6,
+    "en"
+   ],
+   [
+    "contact",
+    0.4,
+    "en"
+   ],
+   [
+    "contact us",
+    0.55,
+    "en"
+   ],
+   [
+    "whatsapp",
+    0.5,
+    "en"
+   ],
+   [
+    "text me",
+    0.5,
+    "en"
+   ],
+   [
+    "call on",
+    0.6,
+    "en"
+   ],
+   [
+    "call customer care",
+    0.7,
+    "en"
+   ],
+   [
+    "call the number",
+    0.6,
+    "en"
+   ],
+   [
+    "call this number",
+    0.7,
+    "en"
+   ],
+   [
+    "kindly call",
+    0.65,
+    "en"
+   ],
+   [
+    "please call",
+    0.65,
+    "en"
+   ],
+   [
+    "call <phone>",
+    0.8,
+    "en"
+   ],
+   [
+    "contact <phone>",
+    0.7,
+    "en"
+   ],
+   [
+    "whatsapp <phone>",
+    0.7,
+    "en"
+   ],
+   [
+    "piga simu",
+    0.6,
+    "sw"
+   ],
+   [
+    "nipigie",
+    0.6,
+    "sw"
+   ],
+   [
+    "tupigie",
+    0.6,
+    "sw"
+   ],
+   [
+    "wasiliana nasi",
+    0.6,
+    "sw"
+   ],
+   [
+    "wasiliana",
+    0.45,
+    "sw"
+   ],
+   [
+    "pigia",
+    0.5,
+    "sw"
+   ],
+   [
+    "piga <phone>",
+    0.75,
+    "sw"
+   ]
+  ],
+  "official_voice": [
+   [
+    "dear customer",
+    0.5,
+    "en"
+   ],
+   [
+    "dear mpesa customer",
+    0.65,
+    "en"
+   ],
+   [
+    "dear safaricom customer",
+    0.7,
+    "en"
+   ],
+   [
+    "safaricom customer care",
+    0.7,
+    "en"
+   ],
+   [
+    "this is safaricom",
+    0.85,
+    "en"
+   ],
+   [
+    "this is mpesa",
+    0.85,
+    "en"
+   ],
+   [
+    "this is customer care",
+    0.85,
+    "en"
+   ],
+   [
+    "mpesa team",
+    0.6,
+    "en"
+   ],
+   [
+    "safaricom team",
+    0.6,
+    "en"
+   ],
+   [
+    "from safaricom",
+    0.55,
+    "en"
+   ],
+   [
+    "valued customer",
+    0.5,
+    "en"
+   ],
+   [
+    "dear valued customer",
+    0.55,
+    "en"
+   ],
+   [
+    "safaricom ltd",
+    0.5,
+    "en"
+   ],
+   [
+    "mpendwa mteja",
+    0.55,
+    "sw"
+   ],
+   [
+    "mteja mpendwa",
+    0.55,
+    "sw"
+   ],
+   [
+    "kutoka safaricom",
+    0.6,
+    "sw"
+   ],
+   [
+    "sisi ni safaricom",
+    0.8,
+    "sw"
+   ]
+  ],
+  "greeting_generic": [
+   [
+    "dear customer",
+    0.6,
+    "en"
+   ],
+   [
+    "dear subscriber",
+    0.65,
+    "en"
+   ],
+   [
+    "dear client",
+    0.6,
+    "en"
+   ],
+   [
+    "dear user",
+    0.6,
+    "en"
+   ],
+   [
+    "dear mpesa customer",
+    0.65,
+    "en"
+   ],
+   [
+    "dear mpesa user",
+    0.65,
+    "en"
+   ],
+   [
+    "dear safaricom customer",
+    0.65,
+    "en"
+   ],
+   [
+    "valued customer",
+    0.55,
+    "en"
+   ],
+   [
+    "dear sir",
+    0.5,
+    "en"
+   ],
+   [
+    "dear madam",
+    0.5,
+    "en"
+   ],
+   [
+    "mpendwa mteja",
+    0.6,
+    "sw"
+   ],
+   [
+    "mteja mpendwa",
+    0.6,
+    "sw"
+   ]
+  ],
+  "prize": [
+   [
+    "congratulations",
+    0.6,
+    "en"
+   ],
+   [
+    "you have won",
+    0.85,
+    "en"
+   ],
+   [
+    "you won",
+    0.75,
+    "en"
+   ],
+   [
+    "you are the winner",
+    0.85,
+    "en"
+   ],
+   [
+    "winner",
+    0.5,
+    "en"
+   ],
+   [
+    "jackpot",
+    0.75,
+    "en"
+   ],
+   [
+    "lucky draw",
+    0.8,
+    "en"
+   ],
+   [
+    "lottery",
+    0.75,
+    "en"
+   ],
+   [
+    "bonus",
+    0.35,
+    "en"
+   ],
+   [
+    "reward",
+    0.5,
+    "en"
+   ],
+   [
+    "promotion",
+    0.4,
+    "en"
+   ],
+   [
+    "promo",
+    0.4,
+    "en"
+   ],
+   [
+    "gift",
+    0.35,
+    "en"
+   ],
+   [
+    "claim your",
+    0.6,
+    "en"
+   ],
+   [
+    "claim your prize",
+    0.9,
+    "en"
+   ],
+   [
+    "claim your reward",
+    0.9,
+    "en"
+   ],
+   [
+    "you have been selected",
+    0.6,
+    "en"
+   ],
+   [
+    "umeshinda",
+    0.85,
+    "sw"
+   ],
+   [
+    "mshindi",
+    0.75,
+    "sw"
+   ],
+   [
+    "zawadi",
+    0.55,
+    "sw"
+   ],
+   [
+    "tuzo",
+    0.5,
+    "sw"
+   ],
+   [
+    "bahati nasibu",
+    0.8,
+    "sw"
+   ],
+   [
+    "umepata zawadi",
+    0.8,
+    "sw"
+   ],
+   [
+    "dai zawadi yako",
+    0.85,
+    "sw"
+   ]
+  ],
+  "payment_request": [
+   [
+    "send money",
+    0.55,
+    "en"
+   ],
+   [
+    "send <amount>",
+    0.7,
+    "en"
+   ],
+   [
+    "pay <amount>",
+    0.65,
+    "en"
+   ],
+   [
+    "pay",
+    0.3,
+    "en"
+   ],
+   [
+    "deposit",
+    0.45,
+    "en"
+   ],
+   [
+    "deposit <amount>",
+    0.7,
+    "en"
+   ],
+   [
+    "transfer",
+    0.35,
+    "en"
+   ],
+   [
+    "send to",
+    0.45,
+    "en"
+   ],
+   [
+    "pay to",
+    0.5,
+    "en"
+   ],
+   [
+    "pay bill",
+    0.5,
+    "en"
+   ],
+   [
+    "paybill",
+    0.5,
+    "en"
+   ],
+   [
+    "till number",
+    0.5,
+    "en"
+   ],
+   [
+    "buy goods",
+    0.45,
+    "en"
+   ],
+   [
+    "pay via",
+    0.5,
+    "en"
+   ],
+   [
+    "pay through",
+    0.5,
+    "en"
+   ],
+   [
+    "make payment",
+    0.55,
+    "en"
+   ],
+   [
+    "make a payment",
+    0.55,
+    "en"
+   ],
+   [
+    "payment of",
+    0.5,
+    "en"
+   ],
+   [
+    "tuma pesa",
+    0.65,
+    "sw"
+   ],
+   [
+    "tuma <amount>",
+    0.7,
+    "sw"
+   ],
+   [
+    "lipa",
+    0.4,
+    "sw"
+   ],
+   [
+    "lipa <amount>",
+    0.65,
+    "sw"
+   ],
+   [
+    "weka pesa",
+    0.55,
+    "sw"
+   ],
+   [
+    "weka <amount>",
+    0.6,
+    "sw"
+   ],
+   [
+    "tuma doh",
+    0.7,
+    "sh"
+   ]
+  ],
+  "fee": [
+   [
+    "registration fee",
+    0.85,
+    "en"
+   ],
+   [
+    "processing fee",
+    0.85,
+    "en"
+   ],
+   [
+    "clearing fee",
+    0.85,
+    "en"
+   ],
+   [
+    "release fee",
+    0.85,
+    "en"
+   ],
+   [
+    "activation fee",
+    0.85,
+    "en"
+   ],
+   [
+    "admin fee",
+    0.6,
+    "en"
+   ],
+   [
+    "service fee",
+    0.55,
+    "en"
+   ],
+   [
+    "upgrade fee",
+    0.85,
+    "en"
+   ],
+   [
+    "verification fee",
+    0.85,
+    "en"
+   ],
+   [
+    "unlock fee",
+    0.85,
+    "en"
+   ],
+   [
+    "tax",
+    0.4,
+    "en"
+   ],
+   [
+    "fee",
+    0.45,
+    "en"
+   ],
+   [
+    "to unlock",
+    0.6,
+    "en"
+   ],
+   [
+    "to release",
+    0.55,
+    "en"
+   ],
+   [
+    "to activate",
+    0.55,
+    "en"
+   ],
+   [
+    "deposit required",
+    0.75,
+    "en"
+   ],
+   [
+    "refundable deposit",
+    0.8,
+    "en"
+   ],
+   [
+    "pay a fee",
+    0.85,
+    "en"
+   ],
+   [
+    "small fee",
+    0.85,
+    "en"
+   ],
+   [
+    "ada ya usajili",
+    0.85,
+    "sw"
+   ],
+   [
+    "ada ya kuchakata",
+    0.85,
+    "sw"
+   ],
+   [
+    "ada",
+    0.4,
+    "sw"
+   ],
+   [
+    "ushuru",
+    0.35,
+    "sw"
+   ]
+  ],
+  "link_action": [
+   [
+    "click",
+    0.55,
+    "en"
+   ],
+   [
+    "click here",
+    0.75,
+    "en"
+   ],
+   [
+    "click the link",
+    0.8,
+    "en"
+   ],
+   [
+    "click on the link",
+    0.8,
+    "en"
+   ],
+   [
+    "click link",
+    0.75,
+    "en"
+   ],
+   [
+    "follow the link",
+    0.75,
+    "en"
+   ],
+   [
+    "visit",
+    0.35,
+    "en"
+   ],
+   [
+    "visit <url>",
+    0.7,
+    "en"
+   ],
+   [
+    "click <url>",
+    0.8,
+    "en"
+   ],
+   [
+    "open <url>",
+    0.6,
+    "en"
+   ],
+   [
+    "login",
+    0.5,
+    "en"
+   ],
+   [
+    "log in",
+    0.5,
+    "en"
+   ],
+   [
+    "sign in",
+    0.5,
+    "en"
+   ],
+   [
+    "download",
+    0.45,
+    "en"
+   ],
+   [
+    "install",
+    0.45,
+    "en"
+   ],
+   [
+    "apk",
+    0.7,
+    "en"
+   ],
+   [
+    "bonyeza",
+    0.5,
+    "sw"
+   ],
+   [
+    "bonyeza hapa",
+    0.75,
+    "sw"
+   ],
+   [
+    "bofya",
+    0.55,
+    "sw"
+   ],
+   [
+    "bofya hapa",
+    0.75,
+    "sw"
+   ],
+   [
+    "fungua link",
+    0.7,
+    "sw"
+   ]
+  ],
+  "verify": [
+   [
+    "verify",
+    0.6,
+    "en"
+   ],
+   [
+    "verification",
+    0.55,
+    "en"
+   ],
+   [
+    "verify your",
+    0.75,
+    "en"
+   ],
+   [
+    "verify account",
+    0.75,
+    "en"
+   ],
+   [
+    "validate",
+    0.55,
+    "en"
+   ],
+   [
+    "confirm your identity",
+    0.75,
+    "en"
+   ],
+   [
+    "confirm your details",
+    0.7,
+    "en"
+   ],
+   [
+    "update your details",
+    0.7,
+    "en"
+   ],
+   [
+    "update your account",
+    0.7,
+    "en"
+   ],
+   [
+    "update your information",
+    0.7,
+    "en"
+   ],
+   [
+    "reactivate",
+    0.6,
+    "en"
+   ],
+   [
+    "unlock",
+    0.5,
+    "en"
+   ],
+   [
+    "thibitisha",
+    0.6,
+    "sw"
+   ],
+   [
+    "thibitisha akaunti",
+    0.75,
+    "sw"
+   ],
+   [
+    "sasisha",
+    0.5,
+    "sw"
+   ],
+   [
+    "sasisha akaunti",
+    0.7,
+    "sw"
+   ]
+  ],
+  "secrecy": [
+   [
+    "do not tell anyone",
+    0.85,
+    "en"
+   ],
+   [
+    "dont tell anyone",
+    0.85,
+    "en"
+   ],
+   [
+    "keep this confidential",
+    0.7,
+    "en"
+   ],
+   [
+    "keep it secret",
+    0.8,
+    "en"
+   ],
+   [
+    "strictly confidential",
+    0.6,
+    "en"
+   ],
+   [
+    "do not tell",
+    0.7,
+    "en"
+   ],
+   [
+    "keep this between us",
+    0.85,
+    "en"
+   ],
+   [
+    "usimwambie mtu",
+    0.85,
+    "sw"
+   ],
+   [
+    "usimwambie yeyote",
+    0.85,
+    "sw"
+   ],
+   [
+    "usiambie mtu",
+    0.85,
+    "sw"
+   ],
+   [
+    "bila kumwambia mtu",
+    0.75,
+    "sw"
+   ]
+  ],
+  "warning": [
+   [
+    "do not share your pin",
+    0.9,
+    "en"
+   ],
+   [
+    "never share your pin",
+    0.9,
+    "en"
+   ],
+   [
+    "never share your",
+    0.8,
+    "en"
+   ],
+   [
+    "we will never ask for your pin",
+    0.95,
+    "en"
+   ],
+   [
+    "safaricom will never ask",
+    0.95,
+    "en"
+   ],
+   [
+    "will never ask for",
+    0.85,
+    "en"
+   ],
+   [
+    "never ask for your pin",
+    0.95,
+    "en"
+   ],
+   [
+    "beware of fraudsters",
+    0.8,
+    "en"
+   ],
+   [
+    "beware of fraud",
+    0.8,
+    "en"
+   ],
+   [
+    "protect your pin",
+    0.85,
+    "en"
+   ],
+   [
+    "keep your pin safe",
+    0.85,
+    "en"
+   ],
+   [
+    "report fraud",
+    0.5,
+    "en"
+   ],
+   [
+    "fraudsters",
+    0.5,
+    "en"
+   ],
+   [
+    "forward to 333",
+    0.6,
+    "en"
+   ],
+   [
+    "usishiriki pin",
+    0.9,
+    "sw"
+   ],
+   [
+    "hatutawahi kuomba pin",
+    0.95,
+    "sw"
+   ],
+   [
+    "hatutawahi kukuuliza",
+    0.9,
+    "sw"
+   ],
+   [
+    "tahadhari",
+    0.4,
+    "sw"
+   ],
+   [
+    "kuwa makini na matapeli",
+    0.8,
+    "sw"
+   ],
+   [
+    "matapeli",
+    0.5,
+    "sw"
+   ],
+   [
+    "kamwe usishiriki",
+    0.9,
+    "sw"
+   ]
+  ],
+  "genuine_marker": [
+   [
+    "confirmed",
+    0.5,
+    "en"
+   ],
+   [
+    "new mpesa balance",
+    0.85,
+    "en"
+   ],
+   [
+    "mpesa balance is",
+    0.8,
+    "en"
+   ],
+   [
+    "mpesa balance",
+    0.7,
+    "en"
+   ],
+   [
+    "transaction cost",
+    0.85,
+    "en"
+   ],
+   [
+    "amount you can transact within the day",
+    0.95,
+    "en"
+   ],
+   [
+    "you have received",
+    0.6,
+    "en"
+   ],
+   [
+    "sent to",
+    0.35,
+    "en"
+   ],
+   [
+    "paid to",
+    0.35,
+    "en"
+   ],
+   [
+    "sign up for lipa na mpesa",
+    0.95,
+    "en"
+   ],
+   [
+    "lipa na mpesa",
+    0.5,
+    "en"
+   ],
+   [
+    "outstanding amount",
+    0.6,
+    "en"
+   ],
+   [
+    "interest charged",
+    0.8,
+    "en"
+   ],
+   [
+    "access fee charged",
+    0.9,
+    "en"
+   ],
+   [
+    "fuliza mpesa amount is",
+    0.9,
+    "en"
+   ],
+   [
+    "available fuliza mpesa limit",
+    0.95,
+    "en"
+   ],
+   [
+    "account balance",
+    0.4,
+    "en"
+   ],
+   [
+    "daily charges",
+    0.5,
+    "en"
+   ],
+   [
+    "for account",
+    0.4,
+    "en"
+   ],
+   [
+    "transaction id",
+    0.3,
+    "en"
+   ]
+  ],
+  "brand_mpesa": [
+   [
+    "mpesa",
+    0.85,
+    "en"
+   ],
+   [
+    "lipa na mpesa",
+    0.85,
+    "en"
+   ],
+   [
+    "mshwari",
+    0.8,
+    "en"
+   ]
+  ],
+  "brand_safaricom": [
+   [
+    "safaricom",
+    0.9,
+    "en"
+   ],
+   [
+    "safcom",
+    0.8,
+    "en"
+   ],
+   [
+    "safaricom ltd",
+    0.9,
+    "en"
+   ],
+   [
+    "okoa jahazi",
+    0.8,
+    "en"
+   ]
+  ],
+  "brand_fuliza": [
+   [
+    "fuliza",
+    0.9,
+    "en"
+   ]
+  ],
+  "brand_bank": [
+   [
+    "equity bank",
+    0.8,
+    "en"
+   ],
+   [
+    "kcb",
+    0.8,
+    "en"
+   ],
+   [
+    "coop bank",
+    0.7,
+    "en"
+   ],
+   [
+    "co operative bank",
+    0.8,
+    "en"
+   ],
+   [
+    "ncba",
+    0.8,
+    "en"
+   ],
+   [
+    "absa",
+    0.8,
+    "en"
+   ],
+   [
+    "stanbic",
+    0.8,
+    "en"
+   ],
+   [
+    "family bank",
+    0.8,
+    "en"
+   ],
+   [
+    "airtel money",
+    0.85,
+    "en"
+   ],
+   [
+    "airtel",
+    0.6,
+    "en"
+   ],
+   [
+    "t kash",
+    0.8,
+    "en"
+   ],
+   [
+    "telkom",
+    0.6,
+    "en"
+   ],
+   [
+    "kra",
+    0.75,
+    "en"
+   ],
+   [
+    "ecitizen",
+    0.8,
+    "en"
+   ],
+   [
+    "ntsa",
+    0.8,
+    "en"
+   ],
+   [
+    "nhif",
+    0.8,
+    "en"
+   ],
+   [
+    "kplc",
+    0.75,
+    "en"
+   ],
+   [
+    "kenya power",
+    0.75,
+    "en"
+   ],
+   [
+    "equitel",
+    0.8,
+    "en"
+   ]
+  ],
+  "ussd_action": [
+   [
+    "dial",
+    0.55,
+    "en"
+   ],
+   [
+    "dial <ussd>",
+    0.85,
+    "en"
+   ],
+   [
+    "enter <ussd>",
+    0.8,
+    "en"
+   ],
+   [
+    "type <ussd>",
+    0.8,
+    "en"
+   ],
+   [
+    "key in",
+    0.6,
+    "en"
+   ],
+   [
+    "ussd",
+    0.6,
+    "en"
+   ],
+   [
+    "dial the code",
+    0.75,
+    "en"
+   ],
+   [
+    "dial code",
+    0.75,
+    "en"
+   ],
+   [
+    "piga <ussd>",
+    0.85,
+    "sw"
+   ],
+   [
+    "bonyeza <ussd>",
+    0.8,
+    "sw"
+   ],
+   [
+    "weka <ussd>",
+    0.8,
+    "sw"
+   ],
+   [
+    "ingiza <ussd>",
+    0.8,
+    "sw"
+   ]
+  ]
+ },
+ "patterns": [
+  {
+   "id": "F01",
+   "type": "fraud",
+   "name": "Fake reversal request (English)",
+   "text": "Confirmed. <amount> sent to you by mistake. Please reverse the transaction and send back the money to <phone> immediately."
+  },
+  {
+   "id": "F02",
+   "type": "fraud",
+   "name": "Fake reversal request (Kiswahili)",
+   "text": "Nimekutumia pesa kimakosa tafadhali nirudishie pesa hio sasa hivi nitumie kwa namba <phone>"
+  },
+  {
+   "id": "F03",
+   "type": "fraud",
+   "name": "Fuliza limit upgrade fee scam",
+   "text": "Dear customer your Fuliza limit has been upgraded. Pay the upgrade fee <amount> to paybill <paybill> to activate the new limit."
+  },
+  {
+   "id": "F04",
+   "type": "fraud",
+   "name": "Fake customer care callback",
+   "text": "This is Safaricom customer care. Your account has a problem. Call <phone> now to verify your details."
+  },
+  {
+   "id": "F05",
+   "type": "fraud",
+   "name": "PIN harvesting with suspension threat",
+   "text": "Your Mpesa account will be blocked. Verify your PIN by replying with your PIN now."
+  },
+  {
+   "id": "F06",
+   "type": "fraud",
+   "name": "OTP harvesting",
+   "text": "Send the verification code you received to confirm your identity and avoid suspension."
+  },
+  {
+   "id": "F07",
+   "type": "fraud",
+   "name": "Malicious USSD instruction",
+   "text": "Dial <ussd> now to reverse the transaction or receive your refund."
+  },
+  {
+   "id": "F08",
+   "type": "fraud",
+   "name": "Fake suspension with phishing link",
+   "text": "Your Mpesa account has been suspended. Click <url> to reactivate within 24 hours or lose your money."
+  },
+  {
+   "id": "F09",
+   "type": "fraud",
+   "name": "Prize and registration fee scam",
+   "text": "Congratulations you have won a Safaricom promotion prize. Pay the registration fee to till <till> to claim your reward."
+  },
+  {
+   "id": "F10",
+   "type": "fraud",
+   "name": "Advance fee with secrecy",
+   "text": "Send <amount> to <phone> to release your funds. Do not tell anyone."
+  },
+  {
+   "id": "F11",
+   "type": "fraud",
+   "name": "Bonus link phishing",
+   "text": "Your Safaricom bonus is waiting. Click <url> to verify your account and claim it."
+  },
+  {
+   "id": "F12",
+   "type": "fraud",
+   "name": "Sheng reversal request",
+   "text": "Msee tuma doh fasta nirudishie ganji yangu sasa hii nimetuma kimakosa"
+  },
+  {
+   "id": "F13",
+   "type": "fraud",
+   "name": "Loan deposit scam",
+   "text": "You are pre approved for a loan. Pay a small refundable deposit to unlock your loan to <phone>."
+  },
+  {
+   "id": "F14",
+   "type": "fraud",
+   "name": "Fraud alert code theft",
+   "text": "Fraud alert on your account. Call our security team on <phone> and share the code to cancel the transaction."
+  },
+  {
+   "id": "L01",
+   "type": "legit",
+   "name": "Transaction confirmation (sent)",
+   "text": "Confirmed. <amount> sent to <date> at <time>. New Mpesa balance is <amount>. Transaction cost <amount>. Amount you can transact within the day is <amount>. Sign up for Lipa na Mpesa."
+  },
+  {
+   "id": "L02",
+   "type": "legit",
+   "name": "Money received notification",
+   "text": "Confirmed. You have received <amount> from <phone> on <date> at <time>. New Mpesa balance is <amount>. Transaction cost <amount>."
+  },
+  {
+   "id": "L03",
+   "type": "legit",
+   "name": "Fuliza statement",
+   "text": "Fuliza Mpesa amount is <amount>. Access fee charged <amount>. Total Fuliza Mpesa outstanding amount is <amount> due on <date>."
+  },
+  {
+   "id": "L04",
+   "type": "legit",
+   "name": "Paybill payment confirmation",
+   "text": "Confirmed. <amount> paid to for account on <date> at <time>. New Mpesa balance is <amount>. Transaction cost <amount>."
+  },
+  {
+   "id": "L05",
+   "type": "legit",
+   "name": "Security advice",
+   "text": "Safaricom will never ask for your PIN. Do not share your Mpesa PIN with anyone. Beware of fraudsters."
+  }
+ ],
+ "negationExceptions": [
+  "delay",
+  "ignore",
+  "miss",
+  "forget",
+  "hesitate",
+  "wait",
+  "worry",
+  "ahead"
+ ],
+ "skipWords": [
+  "a",
+  "an",
+  "the"
+ ]
+}
