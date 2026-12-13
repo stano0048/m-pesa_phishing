@@ -2,7 +2,14 @@
 
 COM 316 Assignment 2, Group B (NLP), Case Study B2. A browser-only expert system that analyses an SMS for mobile-money fraud using a client-side NLP pipeline, a forward-chaining rule engine with Certainty Factors, explanations, and an A-Frame 3D Security Operations Centre.
 
-**Student name / registration number:** ______________________
+**Group members**
+
+| Name | Registration No. |
+|---|---|
+| Laban Murimi | P101/4238G/24 |
+| Stanley Makanga | P101/4437G/23 |
+| Clement Mwangi | P101/4789G/24 |
+| Cornelius Musyoka | P101/4766G/24 |
 
 ## Quick start
 
@@ -43,4 +50,4 @@ COM 316 Assignment 2, Group B (NLP), Case Study B2. A browser-only expert system
 - The knowledge-base administrator switch is not authentication.
 - No external NLP or cloud service is used. The system never opens links, contacts numbers or starts transactions.
 
-See `documentation/` for the full technical report and other documents (generated 2026-12-11).
+See `documentation/` for the full technical report and other documents (generated 2026-12-13).

@@ -31,7 +31,7 @@
 | modules/AnalysisManager.js | 78 | Orchestrates NLP, inference and explanation into one analysis record; knowledge-base signature; history projection. |
 | modules/DocContent.js | 236 | Text of the 24-section technical report, computed from the facts object. |
 | modules/DocDiagrams.js | 97 | SVG diagrams of architecture, pipeline, inference flow, sequence and 3D binding. |
-| modules/DocumentationGenerator.js | 412 | Builds all project documents from the real sources and results. |
+| modules/DocumentationGenerator.js | 419 | Builds all project documents from the real sources and results. |
 | modules/HistoryManager.js | 78 | localStorage history (max 500 compact records), query and statistics. |
 | modules/KnowledgeBaseStore.js | 61 | Loads, saves, validates and edits the knowledge base in browser storage. |
 | modules/ReportGenerator.js | 81 | Per-message report export to HTML, Markdown and JSON with escaping. |

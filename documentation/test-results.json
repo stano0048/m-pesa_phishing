@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-11T20:28:48.975Z",
+  "when": "2026-12-13T19:11:33.188Z",
   "totals": {
     "tests": 104,
     "passed": 104,
@@ -14,13 +14,13 @@
           "name": "splits words and keeps character offsets",
           "pass": true,
           "detail": "",
-          "ms": 12
+          "ms": 18
         },
         {
           "name": "handles empty input without error",
           "pass": true,
           "detail": "",
-          "ms": 2
+          "ms": 1
         },
         {
           "name": "counts sentences",
@@ -38,7 +38,7 @@
           "name": "handles very long input safely",
           "pass": true,
           "detail": "",
-          "ms": 6
+          "ms": 4
         }
       ]
     },
@@ -137,19 +137,19 @@
           "name": "extracts and classifies shortened URLs",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "recognises official domain",
           "pass": true,
           "detail": "",
-          "ms": 0
+          "ms": 1
         },
         {
           "name": "extracts USSD codes",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "flags USSD call-forwarding string",
@@ -249,13 +249,13 @@
           "name": "more evidence never lowers urgency (monotonic)",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "negated urgency not counted",
           "pass": true,
           "detail": "",
-          "ms": 0
+          "ms": 1
         }
       ]
     },
@@ -272,7 +272,7 @@
           "name": "similarity within 0..1",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         }
       ]
     },
@@ -313,7 +313,7 @@
           "name": "both fraud and legitimate evidence rules exist",
           "pass": true,
           "detail": "",
-          "ms": 0
+          "ms": 1
         },
         {
           "name": "compound rules (at least 2 conditions) are the majority",
@@ -331,7 +331,7 @@
           "name": "validator rejects malformed rule",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         }
       ]
     },
@@ -342,13 +342,13 @@
           "name": "forward chaining derives signals before scoring",
           "pass": true,
           "detail": "",
-          "ms": 3
+          "ms": 4
         },
         {
           "name": "each rule fires at most once (refraction)",
           "pass": true,
           "detail": "",
-          "ms": 7
+          "ms": 1
         },
         {
           "name": "conflict resolution orders by priority",
@@ -372,7 +372,7 @@
           "name": "disabled rules never fire",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "conflict trace is recorded",
@@ -384,7 +384,7 @@
           "name": "testRule reports per-condition results",
           "pass": true,
           "detail": "",
-          "ms": 0
+          "ms": 1
         },
         {
           "name": "condition evaluator supports all/any/not",
@@ -413,7 +413,7 @@
           "name": "score is capped below 100",
           "pass": true,
           "detail": "",
-          "ms": 11
+          "ms": 24
         },
         {
           "name": "no evidence gives score 0 and legitimate",
@@ -425,7 +425,7 @@
           "name": "thresholds map score to class",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "negative evidence lowers fraud score",
@@ -448,25 +448,25 @@
           "name": "sample library: every message matches its expected class",
           "pass": true,
           "detail": "26/26 match",
-          "ms": 54
+          "ms": 40
         },
         {
           "name": "independent cases: every message matches its expected class",
           "pass": true,
           "detail": "28/28 match",
-          "ms": 26
+          "ms": 22
         },
         {
           "name": "no legitimate message in either set is classed High Risk",
           "pass": true,
           "detail": "",
-          "ms": 17
+          "ms": 6
         },
         {
           "name": "no High Risk message in either set is classed Legitimate",
           "pass": true,
           "detail": "",
-          "ms": 24
+          "ms": 17
         },
         {
           "name": "all three classes are represented in test data",
@@ -484,7 +484,7 @@
           "name": "deterministic: same input gives same result",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "empty and whitespace messages are rejected with a clear error (no crash)",
@@ -496,7 +496,7 @@
           "name": "non-English (Kiswahili) fraud message is flagged",
           "pass": true,
           "detail": "",
-          "ms": 0
+          "ms": 1
         }
       ]
     },
@@ -507,7 +507,7 @@
           "name": "confidence within bounds",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "15 security analysis questions answered",
@@ -525,7 +525,7 @@
           "name": "recommendations never ask for PIN/OTP or to contact the sender",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "inconclusive flag set when evidence is weak or conflicting",
@@ -548,7 +548,7 @@
           "name": "HTML in the message is escaped in HTML report",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "script tags escaped by ReportGenerator.esc",
@@ -560,7 +560,7 @@
           "name": "analysis never writes message text to console",
           "pass": true,
           "detail": "",
-          "ms": 0
+          "ms": 1
         },
         {
           "name": "URLs in messages are never fetched (no network in engines)",
@@ -572,7 +572,7 @@
           "name": "very long input does not hang (under 5 s)",
           "pass": true,
           "detail": "",
-          "ms": 6
+          "ms": 4
         },
         {
           "name": "history record omits full analysis internals",
@@ -589,7 +589,7 @@
           "name": "history add/query/remove round trip",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         },
         {
           "name": "history stats count classes",
@@ -601,7 +601,7 @@
           "name": "history is capped at MAX records",
           "pass": true,
           "detail": "",
-          "ms": 2
+          "ms": 1
         },
         {
           "name": "KB store rejects duplicate rule IDs",
@@ -666,7 +666,7 @@
           "name": "text summary available for non-3D users",
           "pass": true,
           "detail": "",
-          "ms": 1
+          "ms": 0
         }
       ]
     },

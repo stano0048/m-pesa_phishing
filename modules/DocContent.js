@@ -224,7 +224,7 @@ ${T(testRows, ['Group', 'Passed'])}
   function report(f) {
     const secs = reportSections(f);
     let md = '# Technical Report: M-Pesa and SMS Mobile Money Social-Engineering Phishing Detector\n\n' +
-      '**Course:** COM 316 Assignment 2, Group B (NLP), Case Study B2  \n**Student name / registration number:** ______________________  \n**Generated:** ' + f.date + ' (from the project source, knowledge base and test results)\n\n' +
+      '**Course:** COM 316 Assignment 2, Group B (NLP), Case Study B2\n\n**Group members**\n\n| Name | Registration No. |\n|---|---|\n| Laban Murimi | P101/4238G/24 |\n| Stanley Makanga | P101/4437G/23 |\n| Clement Mwangi | P101/4789G/24 |\n| Cornelius Musyoka | P101/4766G/24 |\n\n**Generated:** ' + f.date + ' (from the project source, knowledge base and test results)\n\n' +
       '## Contents\n\n' + secs.map((s, i) => (i + 1) + '. ' + s[0]).join('\n') + '\n\n';
     secs.forEach((s, i) => { md += '## ' + (i + 1) + '. ' + s[0] + '\n\n' + s[1] + '\n\n'; });
     return { md, sections: secs.length };

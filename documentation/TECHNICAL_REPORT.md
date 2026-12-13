@@ -1,8 +1,17 @@
 # Technical Report: M-Pesa and SMS Mobile Money Social-Engineering Phishing Detector
 
-**Course:** COM 316 Assignment 2, Group B (NLP), Case Study B2  
-**Student name / registration number:** ______________________  
-**Generated:** 2026-12-11 (from the project source, knowledge base and test results)
+**Course:** COM 316 Assignment 2, Group B (NLP), Case Study B2
+
+**Group members**
+
+| Name | Registration No. |
+|---|---|
+| Laban Murimi | P101/4238G/24 |
+| Stanley Makanga | P101/4437G/23 |
+| Clement Mwangi | P101/4789G/24 |
+| Cornelius Musyoka | P101/4766G/24 |
+
+**Generated:** 2026-12-13 (from the project source, knowledge base and test results)
 
 ## Contents
 
@@ -92,7 +101,7 @@ Source size by area (counted from the project files when this report was generat
 | assets/js (UI) | 11 | 984 |
 | core (NLP and reasoning) | 7 | 1388 |
 | data (JSON) | 4 | 5711 |
-| modules | 8 | 1150 |
+| modules | 8 | 1157 |
 | other | 1 | 2 |
 | tests | 3 | 273 |
 | tools | 2 | 46 |

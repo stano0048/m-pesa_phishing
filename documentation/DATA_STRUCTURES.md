@@ -111,7 +111,7 @@ Condition grammar: `{all:[...]}`, `{any:[...]}`, `{not:{...}}`, or an atom `{fac
 | modules/AnalysisManager.js | 78 |
 | modules/DocContent.js | 236 |
 | modules/DocDiagrams.js | 97 |
-| modules/DocumentationGenerator.js | 412 |
+| modules/DocumentationGenerator.js | 419 |
 | modules/HistoryManager.js | 78 |
 | modules/KnowledgeBaseStore.js | 61 |
 | modules/ReportGenerator.js | 81 |
